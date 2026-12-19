@@ -20,7 +20,7 @@ class StoreTests(unittest.TestCase):
             self.assertEqual(r["warnings"],[])
             self.assertTrue((Path(out)/"preview.jpg").is_file())
     def test_no_macro_cover_and_no_unverified_swatches(self):
-        p=json.loads(PROJECT.read_text())
+        p=json.loads(PROJECT.read_text(encoding="utf-8"))
         p["slides"][2]["role"]="cover"
         with self.assertRaisesRegex(ProjectError,"for: detail"):
             expand(p)
@@ -30,7 +30,7 @@ class StoreTests(unittest.TestCase):
             expand(p)
     def test_discovery_and_fresh_gate(self):
         self.assertIn("store_pattern",catalog())
-        p=json.loads(PROJECT.read_text())
+        p=json.loads(PROJECT.read_text(encoding="utf-8"))
         p["market"]="ozon-fresh"
         with self.assertRaisesRegex(ProjectError,"Ozon Fresh"):
             expand(p)
