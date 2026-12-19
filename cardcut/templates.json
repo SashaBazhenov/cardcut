@@ -1,0 +1,510 @@
+{
+  "cover": {
+    "roles": [
+      "cover"
+    ],
+    "required": [
+      "product"
+    ],
+    "optional": [
+      "headline",
+      "signal"
+    ],
+    "use": "Identify the product at thumbnail size. Use one proven signal only when the marketplace allows it.",
+    "avoid": "Do not use a promo, dense text or a cropped product. Omit headline and signal for a clean cover.",
+    "layers": [
+      {
+        "type": "ellipse",
+        "box": [
+          0.13,
+          0.31,
+          0.74,
+          0.49
+        ],
+        "fill": "$wash"
+      },
+      {
+        "type": "image",
+        "slot": "product",
+        "box": [
+          0.16,
+          0.29,
+          0.68,
+          0.51
+        ],
+        "fit": "contain",
+        "shadow": true
+      },
+      {
+        "type": "text",
+        "slot": "headline",
+        "box": [
+          0.08,
+          0.17,
+          0.84,
+          0.125
+        ],
+        "size": 0.055,
+        "bold": true,
+        "color": "$ink"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.12,
+          0.817,
+          0.76,
+          0.079
+        ],
+        "fill": "$accent",
+        "radius": 0.035,
+        "when": "signal"
+      },
+      {
+        "type": "text",
+        "slot": "signal",
+        "box": [
+          0.17,
+          0.838,
+          0.66,
+          0.052
+        ],
+        "size": 0.032,
+        "bold": true,
+        "color": "$on_accent",
+        "when": "signal"
+      }
+    ]
+  },
+  "benefit": {
+    "roles": [
+      "detail"
+    ],
+    "required": [
+      "proof",
+      "headline",
+      "caption"
+    ],
+    "optional": [],
+    "use": "Explain one benefit. Show a detail, measurement or action that proves it.",
+    "avoid": "Do not use invented claims, measurements or before/after effects.",
+    "layers": [
+      {
+        "type": "text",
+        "slot": "headline",
+        "box": [
+          0.08,
+          0.085,
+          0.84,
+          0.135
+        ],
+        "size": 0.055,
+        "bold": true,
+        "color": "$ink"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.245,
+          0.84,
+          0.5
+        ],
+        "fill": "$wash",
+        "radius": 0.035
+      },
+      {
+        "type": "image",
+        "slot": "proof",
+        "box": [
+          0.11,
+          0.275,
+          0.78,
+          0.44
+        ],
+        "fit": "contain"
+      },
+      {
+        "type": "text",
+        "slot": "caption",
+        "box": [
+          0.08,
+          0.79,
+          0.84,
+          0.135
+        ],
+        "size": 0.035,
+        "bold": true,
+        "color": "$ink"
+      }
+    ]
+  },
+  "specs": {
+    "roles": [
+      "detail"
+    ],
+    "required": [
+      "product",
+      "headline",
+      "fact1",
+      "fact2"
+    ],
+    "optional": [
+      "fact3",
+      "fact4"
+    ],
+    "use": "Help the buyer check size, material or compatibility. Show two to four short facts with units.",
+    "avoid": "Do not combine unrelated facts or use ambiguous dimensions.",
+    "layers": [
+      {
+        "type": "text",
+        "slot": "headline",
+        "box": [
+          0.08,
+          0.085,
+          0.84,
+          0.135
+        ],
+        "size": 0.055,
+        "bold": true,
+        "color": "$ink"
+      },
+      {
+        "type": "image",
+        "slot": "product",
+        "box": [
+          0.16,
+          0.235,
+          0.68,
+          0.3
+        ],
+        "fit": "contain"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.565,
+          0.405,
+          0.14
+        ],
+        "fill": "$wash",
+        "radius": 0.035,
+        "when": "fact1"
+      },
+      {
+        "type": "text",
+        "slot": "fact1",
+        "box": [
+          0.10500000000000001,
+          0.602,
+          0.355,
+          0.095
+        ],
+        "size": 0.029,
+        "bold": true,
+        "color": "$ink",
+        "when": "fact1"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.515,
+          0.565,
+          0.405,
+          0.14
+        ],
+        "fill": "$wash",
+        "radius": 0.035,
+        "when": "fact2"
+      },
+      {
+        "type": "text",
+        "slot": "fact2",
+        "box": [
+          0.54,
+          0.602,
+          0.355,
+          0.095
+        ],
+        "size": 0.029,
+        "bold": true,
+        "color": "$ink",
+        "when": "fact2"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.737,
+          0.405,
+          0.14
+        ],
+        "fill": "$wash",
+        "radius": 0.035,
+        "when": "fact3"
+      },
+      {
+        "type": "text",
+        "slot": "fact3",
+        "box": [
+          0.10500000000000001,
+          0.774,
+          0.355,
+          0.095
+        ],
+        "size": 0.029,
+        "bold": true,
+        "color": "$ink",
+        "when": "fact3"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.515,
+          0.737,
+          0.405,
+          0.14
+        ],
+        "fill": "$wash",
+        "radius": 0.035,
+        "when": "fact4"
+      },
+      {
+        "type": "text",
+        "slot": "fact4",
+        "box": [
+          0.54,
+          0.774,
+          0.355,
+          0.095
+        ],
+        "size": 0.029,
+        "bold": true,
+        "color": "$ink",
+        "when": "fact4"
+      }
+    ]
+  },
+  "scenario": {
+    "roles": [
+      "detail"
+    ],
+    "required": [
+      "context",
+      "headline",
+      "caption"
+    ],
+    "optional": [],
+    "use": "Show the product in one real context. Answer where or how to use it.",
+    "avoid": "Do not add unapproved props that look included. Do not stretch the product.",
+    "layers": [
+      {
+        "type": "text",
+        "slot": "headline",
+        "box": [
+          0.08,
+          0.085,
+          0.84,
+          0.135
+        ],
+        "size": 0.055,
+        "bold": true,
+        "color": "$ink"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.24,
+          0.84,
+          0.51
+        ],
+        "fill": "$wash",
+        "radius": 0.035
+      },
+      {
+        "type": "image",
+        "slot": "context",
+        "box": [
+          0.08,
+          0.24,
+          0.84,
+          0.51
+        ],
+        "fit": "contain"
+      },
+      {
+        "type": "text",
+        "slot": "caption",
+        "box": [
+          0.08,
+          0.793,
+          0.84,
+          0.135
+        ],
+        "size": 0.033,
+        "bold": true,
+        "color": "$ink"
+      }
+    ]
+  },
+  "kit": {
+    "roles": [
+      "detail"
+    ],
+    "required": [
+      "flatlay",
+      "headline",
+      "item1"
+    ],
+    "optional": [
+      "item2",
+      "item3",
+      "item4"
+    ],
+    "use": "Show the approved kit in a single photo. List only included items and their quantities.",
+    "avoid": "Do not show decorative props as kit parts.",
+    "layers": [
+      {
+        "type": "text",
+        "slot": "headline",
+        "box": [
+          0.08,
+          0.085,
+          0.84,
+          0.135
+        ],
+        "size": 0.055,
+        "bold": true,
+        "color": "$ink"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.227,
+          0.84,
+          0.38
+        ],
+        "fill": "$wash",
+        "radius": 0.035
+      },
+      {
+        "type": "image",
+        "slot": "flatlay",
+        "box": [
+          0.11,
+          0.25,
+          0.78,
+          0.335
+        ],
+        "fit": "contain"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.628,
+          0.84,
+          0.064
+        ],
+        "fill": "$wash",
+        "radius": 0.035,
+        "when": "item1"
+      },
+      {
+        "type": "text",
+        "slot": "item1",
+        "box": [
+          0.11,
+          0.642,
+          0.78,
+          0.043
+        ],
+        "size": 0.028,
+        "bold": true,
+        "color": "$ink",
+        "when": "item1"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.699,
+          0.84,
+          0.064
+        ],
+        "fill": "$wash",
+        "radius": 0.035,
+        "when": "item2"
+      },
+      {
+        "type": "text",
+        "slot": "item2",
+        "box": [
+          0.11,
+          0.713,
+          0.78,
+          0.043
+        ],
+        "size": 0.028,
+        "bold": true,
+        "color": "$ink",
+        "when": "item2"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.77,
+          0.84,
+          0.064
+        ],
+        "fill": "$wash",
+        "radius": 0.035,
+        "when": "item3"
+      },
+      {
+        "type": "text",
+        "slot": "item3",
+        "box": [
+          0.11,
+          0.784,
+          0.78,
+          0.043
+        ],
+        "size": 0.028,
+        "bold": true,
+        "color": "$ink",
+        "when": "item3"
+      },
+      {
+        "type": "rect",
+        "box": [
+          0.08,
+          0.841,
+          0.84,
+          0.064
+        ],
+        "fill": "$wash",
+        "radius": 0.035,
+        "when": "item4"
+      },
+      {
+        "type": "text",
+        "slot": "item4",
+        "box": [
+          0.11,
+          0.855,
+          0.78,
+          0.043
+        ],
+        "size": 0.028,
+        "bold": true,
+        "color": "$ink",
+        "when": "item4"
+      }
+    ]
+  }
+}

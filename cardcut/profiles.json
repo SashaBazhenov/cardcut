@@ -1,0 +1,63 @@
+{
+  "revision": "2026-12-19",
+  "defaults": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 93,
+    "max_bytes": 10000000,
+    "max_slides": 30,
+    "safe_inset": 0.06
+  },
+  "wildberries": {
+    "min": [
+      900,
+      1200
+    ],
+    "formats": [
+      "jpeg",
+      "png",
+      "webp"
+    ],
+    "quality_min": 85,
+    "source": "https://seller.wildberries.ru/instructions/ru/ru/material/item-photo-rules-recommendations-and-common-mistakes",
+    "min_note": "Conservative export floor. Official WB sources differ by date and region.",
+    "supporting_source": "https://seller.wildberries.ru/instructions/ru/ru/material/how-to-create-card"
+  },
+  "ozon": {
+    "min": [
+      200,
+      200
+    ],
+    "fashion_min": [
+      900,
+      1200
+    ],
+    "formats": [
+      "jpeg",
+      "png",
+      "webp"
+    ],
+    "source": "https://seller-edu.ozon.ru/libra/work-with-goods/trebovaniya-k-kartochkam-tovarov/foto-i-video-tovara",
+    "supporting_source": "https://docs.ozon.com/global/products/requirements/media/image-requirements/"
+  },
+  "ozon-fresh": {
+    "min": [
+      200,
+      200
+    ],
+    "formats": [
+      "jpeg",
+      "png",
+      "webp"
+    ],
+    "width": 1200,
+    "height": 1200,
+    "ratio": [
+      1,
+      1
+    ],
+    "photo_only": true,
+    "source": "https://docs.ozon.com/global/products/requirements/media/image-requirements/"
+  }
+}
