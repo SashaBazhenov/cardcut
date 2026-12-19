@@ -1,0 +1,18 @@
+{
+  "v": 1, "style": "studio", "market": "ozon", "category": "stationery",
+  "brief": "Synthetic product image for a test of SKU 3958666360. Do not publish without seller review.",
+  "theme": {"accent":"#E5FA6B","deep":"#122940","light":"#F4F7F8","wash":"#CEDFE7"},
+  "slides": [{
+    "template":"cover", "role":"cover", "mode":"retail", "copy_side":"right",
+    "reason":"Use two specifications and a visible factual benefit in the free area right of the pencil.",
+    "slots":{
+      "stage":"assets/pencil.png",
+      "headline":{"value":"Карандаш\nс ластиком","evidence":"Ozon 3958666360: product title"},
+      "benefits":[
+        {"value":"HB","label":"Твёрдость","icon":"pen","evidence":"Ozon 3958666360: lead hardness"},
+        {"value":"2 мм","label":"Грифель","icon":"ruler","evidence":"Ozon 3958666360: lead diameter"},
+        {"value":"3 грани","label":"Форма","icon":"layers","evidence":"Ozon 3958666360: triangular shape"}
+      ]
+    }
+  }]
+}

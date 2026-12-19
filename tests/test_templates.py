@@ -16,14 +16,14 @@ class TemplateTests(unittest.TestCase):
     def test_list_plan_and_render(self):
         code,data=cmd("templates")
         self.assertEqual(code,0)
-        self.assertEqual(list(data),["cover","benefit","specs","scenario","kit"])
+        self.assertEqual(list(data)[:5],["cover","benefit","specs","scenario","kit"])
         code,project=cmd("plan",SAMPLE)
         self.assertEqual(code,0,project)
         self.assertTrue(all("layers" in s and "template" not in s for s in project["slides"]))
         with tempfile.TemporaryDirectory() as root:
             code,report=cmd("render",SAMPLE,"--out",root)
             self.assertEqual(code,0,report)
-            self.assertEqual([f["template"] for f in report["files"]],list(data))
+            self.assertEqual([f["template"] for f in report["files"]],list(data)[:5])
             self.assertEqual(report["warnings"],[])
             self.assertTrue(all(f["reason"] for f in report["files"]))
     def test_missing_slot_unknown_id_and_fresh(self):

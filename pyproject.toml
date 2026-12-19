@@ -2,8 +2,8 @@
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
-name = "cardcut"
-version = "0.2.0"
+name = "cardmaster"
+version = "0.3.3"
 description = "Headless marketplace graphics from a compact JSON project"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -11,6 +11,7 @@ dependencies = ["Pillow>=11.2,<14"]
 [project.optional-dependencies]
 ai = ["rembg[cpu]>=2.0.67,<3"]
 [project.scripts]
+cardmaster = "cardcut.cli:main"
 cardcut = "cardcut.cli:main"
 [tool.setuptools]
 packages = ["cardcut"]

@@ -1,0 +1,146 @@
+{
+  "v": 1,
+  "style": "editorial",
+  "market": "ozon",
+  "category": "stationery",
+  "brief": "brief.txt",
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover",
+      "reason": "Show the product at thumbnail size. Show one verified feature.",
+      "slots": {
+        "product": {
+          "src": "assets/02_product_cutout.png",
+          "trim": true
+        },
+        "background": "assets/06_environment_plate.png",
+        "headline": {
+          "value": "Карандаш\nс ластиком",
+          "evidence": "brief.txt:3"
+        },
+        "signal": {
+          "value": "Грифель HB",
+          "evidence": "brief.txt:3"
+        },
+        "eyebrow": {
+          "value": "КАНЦЕЛЯРИЯ  /  01",
+          "evidence": "brief.txt:2"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "benefit",
+      "reason": "A close-up shows the eraser on the product.",
+      "slots": {
+        "proof": {
+          "src": "assets/04_eraser_macro.png",
+          "focus": [
+            0.54,
+            0.66
+          ]
+        },
+        "headline": {
+          "value": "Встроенный\nластик",
+          "evidence": "brief.txt:3"
+        },
+        "caption": {
+          "value": "На корпусе",
+          "evidence": "brief.txt:3"
+        },
+        "eyebrow": {
+          "value": "ДЕТАЛЬ  /  02",
+          "evidence": "brief.txt:5"
+        },
+        "icon": "eraser"
+      }
+    },
+    {
+      "role": "detail",
+      "template": "specs",
+      "reason": "Group the three listed facts for comparison.",
+      "slots": {
+        "product": {
+          "src": "assets/02_product_cutout.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Характеристики",
+          "evidence": "brief.txt:3"
+        },
+        "fact1": {
+          "value": "HB",
+          "evidence": "brief.txt:3"
+        },
+        "fact2": {
+          "value": "2 мм",
+          "evidence": "brief.txt:3"
+        },
+        "fact3": {
+          "value": "Трёхгранный",
+          "evidence": "brief.txt:3"
+        },
+        "label1": {
+          "value": "Твёрдость",
+          "evidence": "brief.txt:3"
+        },
+        "label2": {
+          "value": "Диаметр грифеля",
+          "evidence": "brief.txt:3"
+        },
+        "label3": {
+          "value": "Форма корпуса",
+          "evidence": "brief.txt:3"
+        },
+        "eyebrow": {
+          "value": "ПАРАМЕТРЫ  /  03",
+          "evidence": "brief.txt:2"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "scenario",
+      "reason": "Show a simple use case with paper as a prop.",
+      "slots": {
+        "context": "assets/05_context_desk.png",
+        "headline": {
+          "value": "Для заметок",
+          "evidence": "brief.txt:4"
+        },
+        "caption": {
+          "value": "Лист — реквизит",
+          "evidence": "brief.txt:4"
+        },
+        "eyebrow": {
+          "value": "СЦЕНАРИЙ  /  04",
+          "evidence": "brief.txt:4"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "kit",
+      "reason": "Separate the pencil from props and avoid unconfirmed quantity claims.",
+      "slots": {
+        "flatlay": {
+          "src": "assets/02_product_cutout.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Комплектация",
+          "evidence": "brief.txt:5"
+        },
+        "item1": {
+          "value": "Карандаш с ластиком",
+          "evidence": "brief.txt:3"
+        },
+        "eyebrow": {
+          "value": "СОСТАВ  /  05",
+          "evidence": "brief.txt:5"
+        }
+      }
+    }
+  ]
+}

@@ -40,3 +40,34 @@ Do not override official category rules with a template.
 Use `cardcut plan` to expand templates before manual layer edits.
 Compare values and units across the approved source and the rendered cards.
 Stop the final export if approved sources conflict. Ask the client to confirm the correct value.
+
+## Cardmaster art direction
+
+Read ART_DIRECTION.md. Choose the active marketplace profile before you choose the layout.
+Inspect the approved SKU, product photos, and the client brand guide.
+Define a palette, a type scale, and an icon weight. Record the source of any approved logo.
+Run `cardmaster art-brief`. Use the returned shot list as image-generation input.
+Make the background and the product separate assets when possible.
+Make a true-to-scale context image. Keep the confirmed product sharp and easy to identify.
+Use image generation in the calling app. The local CLI does not send product files to a service.
+Record the reason for each choice. Keep one main question per slide.
+Use the 240 px preview to check all lettering and contrast.
+
+## Retail cover
+
+Use retail mode only when the marketplace category accepts infographics.
+Select two or three SKU-specific facts. Put one fact in each module.
+Use the real product brand only when you can verify it for this SKU.
+Use an official technology, certification, or origin asset. Check the owner's usage rules.
+Record the official asset link, proof for the SKU, and confirmed authorization.
+Use a material grade as text. Do not invent a mark.
+Use a neutral vector icon for a visual cue. Do not imitate a certification mark.
+Check the layout at 240 px. Keep badges and text off the product silhouette.
+
+## Store collection
+
+Read STORE_LAYOUTS.md. Choose a composition based on the role of the card.
+Use complete objects on covers. Use a crop for a detail slide.
+Keep the product and text on separate visual planes.
+Use the same text axis for related content. Keep one headline and one fact.
+Use swatches only for verified product variants. Do not show marketplace UI in the export.

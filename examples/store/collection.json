@@ -1,0 +1,165 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "audio",
+  "style": "studio",
+  "brief": "brief.txt",
+  "theme": {
+    "paper": "#FAF4ED",
+    "panel": "#FFFFFF",
+    "ink": "#312019",
+    "accent": "#A53B24",
+    "muted": "#593C35",
+    "wash": "#F3D5BF",
+    "deep": "#AA513A",
+    "light": "#FCF3E8",
+    "on_accent": "#FCF3E8"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Identify the whole object before presenting a feature.",
+      "slots": {
+        "product": {
+          "src": "assets/speaker.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Колонка Forma",
+          "evidence": "brief.txt:2"
+        },
+        "caption": {
+          "value": "Тканевый фасад",
+          "evidence": "brief.txt:3"
+        },
+        "kicker": {
+          "value": "АКУСТИКА",
+          "evidence": "brief.txt:2"
+        }
+      }
+    },
+    {
+      "template": "store_tone",
+      "role": "detail",
+      "reason": "Use a contrasting stage to give the complete object volume.",
+      "slots": {
+        "product": {
+          "src": "assets/speaker.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Тёплый металл",
+          "evidence": "brief.txt:3"
+        },
+        "caption": {
+          "value": "Медный оттенок корпуса",
+          "evidence": "brief.txt:3"
+        },
+        "kicker": {
+          "value": "ДИЗАЙН",
+          "evidence": "brief.txt:2"
+        }
+      }
+    },
+    {
+      "template": "store_macro",
+      "role": "detail",
+      "reason": "Show the shape and knurl of the dial.",
+      "slots": {
+        "macro": {
+          "src": "assets/dial.png",
+          "focus": [
+            0.5,
+            0.45
+          ]
+        },
+        "headline": {
+          "value": "Рифлёный диск",
+          "evidence": "brief.txt:3"
+        },
+        "caption": {
+          "value": "Рельеф крупным планом",
+          "evidence": "brief.txt:3"
+        },
+        "kicker": {
+          "value": "ДЕТАЛЬ",
+          "evidence": "brief.txt:3"
+        }
+      }
+    },
+    {
+      "template": "store_split",
+      "role": "detail",
+      "reason": "Show the object as a whole and two materials separately.",
+      "slots": {
+        "product": {
+          "src": "assets/speaker.png",
+          "trim": true
+        },
+        "texture1": {
+          "src": "assets/dial.png",
+          "crop": [
+            0.13,
+            0.63,
+            0.37,
+            0.32
+          ]
+        },
+        "texture2": {
+          "src": "assets/dial.png",
+          "crop": [
+            0.427,
+            0.299,
+            0.22,
+            0.159
+          ]
+        },
+        "headline": {
+          "value": "Ткань и металл",
+          "evidence": "brief.txt:3"
+        },
+        "caption": {
+          "value": "Две фактуры в одном корпусе",
+          "evidence": "brief.txt:3"
+        },
+        "kicker": {
+          "value": "МАТЕРИАЛЫ",
+          "evidence": "brief.txt:3"
+        }
+      }
+    },
+    {
+      "template": "store_pattern",
+      "role": "detail",
+      "reason": "Repeat the dial texture, not multiple units of the product.",
+      "slots": {
+        "product": {
+          "src": "assets/speaker.png",
+          "trim": true
+        },
+        "texture1": {
+          "src": "assets/dial.png",
+          "crop": [
+            0.427,
+            0.299,
+            0.22,
+            0.159
+          ]
+        },
+        "headline": {
+          "value": "Ритм рельефа",
+          "evidence": "brief.txt:3"
+        },
+        "caption": {
+          "value": "Узор из фактуры диска",
+          "evidence": "brief.txt:5"
+        },
+        "kicker": {
+          "value": "ФАКТУРА",
+          "evidence": "brief.txt:3"
+        }
+      }
+    }
+  ]
+}
