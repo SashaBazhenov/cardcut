@@ -1,0 +1,5 @@
+Cardmaster fictional product for design demonstration. Not a real SKU.
+Product name: Колонка Forma.
+Visible characteristics: woven black acoustic textile, orange metal chassis and knurled dial. These are properties of the designed demo asset.
+The simulated macro shows the dial and woven fabric. There are no verified batteries, prices, brands, technical ratings or SKU variants.
+Pattern tiles represent the visible material, not product quantity.

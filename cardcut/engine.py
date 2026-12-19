@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageEnhance, ImageFil
 
 Image.MAX_IMAGE_PIXELS = 40_000_000
 PROFILES = json.loads(Path(__file__).with_name("profiles.json").read_text(encoding="utf-8"))
-KINDS = {"image", "text", "rect", "ellipse", "line"}
+KINDS = {"image", "text", "rect", "ellipse", "line", "shape", "path", "icon", "gradient"}
 BLOCK = re.compile(r"https?://|www\.|(?:^|\s)@[\w]+|[\w.+-]+@[\w.-]+\.\w+|[₽€$]|\d\s*(?:руб\b|р\.)|скидк|промокод|купи(?:ть|те)\b|закаж(?:и|ите)\b|бесплатная доставка|(?:\+7|8)[ ()-]*\d(?:[ ()-]*\d){9}", re.I)
 
 class ProjectError(ValueError):
@@ -123,25 +123,42 @@ def text_tile(layer,width,height,canvas_height,root,background):
     custom=str(file_at(root,layer["font"])) if "font" in layer else None
     align=layer.get("align","left")
     require(align in {"left","center","right"},"Set text align to left, center, or right.")
+    track=layer.get("tracking",0)
+    lead=layer.get("line_spacing",.20)
+    require(type(track) in (int,float) and -.03<=track<=.18,"Set tracking from -.03 to .18 em.")
+    require(type(lead) in (int,float) and 0<=lead<=.65,"Set line spacing from 0 to .65 em.")
     for size in range(requested,max(8,round(requested*.65))-1,-1):
         font=load_font(size,bool(bold),custom)
+        spacing=round(size*track)
+        def length(value):
+            return draw.textlength(value,font=font)+max(0,len(value)-1)*spacing
         lines=[]
         for paragraph in value.splitlines():
             line=""
             for word in paragraph.split():
                 trial=(line+" "+word).strip()
-                if line and draw.textlength(trial,font=font)>width:
+                if line and length(trial)>width:
                     lines.append(line)
                     line=word
                 else:
                     line=trial
             lines.append(line)
-        spacing=max(3,size//5)
-        rendered="\n".join(lines)
-        b=draw.multiline_textbbox((0,0),rendered,font=font,spacing=spacing,align=align)
-        if b[2]-b[0]<=width and b[3]-b[1]<=height:
-            offset=(width-(b[2]-b[0])) * {"left":0,"center":.5,"right":1}[align]
-            draw.multiline_text((round(offset)-b[0],-b[1]),rendered,font=font,fill=color,spacing=spacing,align=align)
+        ascent,descent=font.getmetrics()
+        linegap=round(size*(1+lead))
+        bounds=[draw.textbbox((0,0),line,font=font) for line in lines]
+        y0=min(q[1]+j*linegap for j,q in enumerate(bounds))
+        y1=max(q[3]+j*linegap for j,q in enumerate(bounds))
+        lengths=[max(length(line),b[2]-b[0]) for line,b in zip(lines,bounds)]
+        if max(lengths)<=width and y1-y0<=height:
+            for j,line in enumerate(lines):
+                off=round((width-lengths[j])*{"left":0,"center":.5,"right":1}[align])-bounds[j][0]
+                y=j*linegap-y0
+                if not spacing:
+                    draw.text((off,y),line,font=font,fill=color)
+                else:
+                    for ch in line:
+                        draw.text((round(off),y),ch,font=font,fill=color)
+                        off+=draw.textlength(ch,font=font)+spacing
             return tile,size
     raise ProjectError("Text does not fit. Shorten it or use a larger box.")
 
@@ -149,12 +166,18 @@ def scene(slide,width,height,root):
     content=slide["layers"]
     canvas=Image.new("RGBA",(width,height),slide.get("background","#ffffff"))
     actual_text=[]
+    anchors={}
     for layer in content:
         kind=layer["type"]
         x,y,w,h=box(layer,width,height)
         tile=Image.new("RGBA",(w,h))
+        alpha=layer.get("opacity",1)
+        require(type(alpha) in (int,float) and 0<=alpha<=1,"Set opacity from 0 to 1.")
         if kind=="image":
             src=image_at(file_at(root,layer["src"]))
+            if "crop" in layer:
+                l,t,cw,ch=box({"box":layer["crop"]},src.width,src.height)
+                src=src.crop((l,t,l+cw,t+ch))
             if "cutout" in layer:
                 cut=layer["cutout"]
                 require(isinstance(cut,dict),"Set cutout to an object.")
@@ -167,7 +190,17 @@ def scene(slide,width,height,root):
             src=effects(src,layer.get("adjust",{}))
             fit=layer.get("fit","contain")
             require(fit in ("contain","cover"),"Set image fit to contain or cover.")
-            src=ImageOps.fit(src,(w,h),Image.Resampling.LANCZOS) if fit=="cover" else ImageOps.contain(src,(w,h),Image.Resampling.LANCZOS)
+            focus=layer.get("focus",[.5,.5])
+            require(isinstance(focus,list) and len(focus)==2 and all(type(v) in (int,float) and 0<=v<=1 for v in focus),"Use a focus point from 0 to 1.")
+            src=ImageOps.fit(src,(w,h),Image.Resampling.LANCZOS,centering=tuple(focus)) if fit=="cover" else ImageOps.contain(src,(w,h),Image.Resampling.LANCZOS)
+            radius=layer.get("clip_radius",0)
+            require(type(radius) in (int,float) and 0<=radius<=.5,"Set image corner radius from 0 to .5.")
+            if radius:
+                mask=Image.new("L",src.size)
+                ImageDraw.Draw(mask).rounded_rectangle((0,0,src.width-1,src.height-1),radius=round(min(src.size)*radius),fill=255)
+                src.putalpha(ImageChops.multiply(src.getchannel("A"),mask))
+            if alpha<1:
+                src.putalpha(src.getchannel("A").point(lambda v:round(v*alpha)))
             dest=(x+(w-src.width)//2,y+(h-src.height)//2)
             if layer.get("shadow",False):
                 blur=max(3,width//110)
@@ -181,6 +214,9 @@ def scene(slide,width,height,root):
         if kind=="text":
             tile,size=text_tile(layer,w,h,height,root,slide.get("background","#fff"))
             actual_text.append(size)
+        elif kind in {"shape","path","icon","gradient"}:
+            from .vector import render_vector
+            tile=render_vector(layer,w,h,width,root)
         else:
             draw=ImageDraw.Draw(tile)
             fill=layer.get("fill","#d9e0ec")
@@ -191,6 +227,22 @@ def scene(slide,width,height,root):
                 draw.ellipse(shape,fill=fill)
             elif kind=="line":
                 draw.line((0,h//2,w-1,h//2),fill=fill,width=max(1,min(w,h)))
+        if alpha<1:
+            tile.putalpha(tile.getchannel("A").point(lambda v:round(v*alpha)))
+        if kind=="text" and ("text_id" in layer or "flow" in layer):
+            ink=tile.getchannel("A").getbbox()
+            require(ink is not None,"Anchored text must be visible.")
+            if "flow" in layer:
+                flow=layer["flow"]
+                target=flow["after"]
+                require(target in anchors,"Place the text anchor before the dependent text.")
+                y=anchors[target]+round(flow["gap"]*height)-ink[1]
+                limit=round(flow.get("limit",1)*height)
+                require(y+ink[3]<=limit,"Connected text does not fit before the next block. Shorten the title or caption.")
+                # Composite the visible part, not the reserved height below the last glyph.
+                tile=tile.crop((0,0,w,ink[3]))
+            if "text_id" in layer:
+                anchors[layer["text_id"]]=y+ink[3]
         canvas.alpha_composite(tile,(x,y))
     rgb=Image.new("RGB",canvas.size,"white")
     rgb.paste(canvas,mask=canvas.getchannel("A"))
@@ -224,14 +276,29 @@ def inspect(project,root):
         layers=slide.get("layers")
         require(isinstance(layers,list) and 1<=len(layers)<=120,"Use 1 to 120 layers per slide.")
         require(any(isinstance(layer,dict) and layer.get("type")=="image" for layer in layers),"Add a product image to each slide.")
+        text_ids=set()
         for layer in layers:
             require(isinstance(layer,dict) and layer.get("type") in KINDS,"Choose a supported layer type.")
             x,y,w,h=box(layer,width,height); kind=layer["type"]
             if rules.get("photo_only"):
                 require(len(layers)==1 and kind=="image" and not (set(layer)-{"type","src","box","fit"}),"Ozon fresh photo-only mode accepts one image without effects or graphic overlays.")
+            if kind in {"shape","path","icon","gradient"}:
+                from .vector import export_svg
+                export_svg(layer)
             if kind=="image":
                 file_at(root,layer.get("src"))
             if kind=="text":
+                if "flow" in layer:
+                    flow=layer["flow"]
+                    require(isinstance(flow,dict) and {"after","gap"}<=set(flow)<={"after","gap","limit"},"Define a text flow reference and gap.")
+                    require(isinstance(flow["after"],str) and flow["after"] in text_ids,"Place a named text anchor earlier in the slide.")
+                    for field,low,high in (("gap",0,.2),("limit",.05,1)):
+                        q=flow.get(field,1)
+                        require(type(q) in (int,float) and low<=q<=high,"Use a normalized text gap and limit.")
+                if "text_id" in layer:
+                    key=layer["text_id"]
+                    require(isinstance(key,str) and bool(key.strip()) and key not in text_ids,"Use a unique non-empty text anchor name.")
+                    text_ids.add(key)
                 value=layer.get("value")
                 require(isinstance(value,str) and value.strip(),"Add text to each text layer.")
                 require(not BLOCK.search(value),f"Remove prices, promotions, contact data or calls to action (slide {i}).")
@@ -253,7 +320,7 @@ def save_bytes(image,fmt,quality,budget,quality_floor):
             break
     raise ProjectError("The file exceeds the profile size limit. Use JPEG or reduce dimensions.")
 
-def render(project,root,outdir,only=None):
+def render(project,root,outdir,only=None,preview=False):
     width,height,fmt,quality,notes=inspect(project,root)
     rules=profile(project["market"])
     slides=project["slides"]
@@ -280,9 +347,22 @@ def render(project,root,outdir,only=None):
         records.append(record)
     report={"market":project["market"],"profile_revision":PROFILES["revision"],"files":records,"warnings":notes,"manual_review_required":True}
     require(not (outdir/"report.json").exists() and not (outdir/"report.json").is_symlink(),"Use a new output directory. The report already exists.")
+    if preview:
+        preview_path=outdir/"preview.jpg"
+        require(not preview_path.exists() and not preview_path.is_symlink(),"Use a new output directory. The preview already exists.")
+        report["preview"]=preview_path.name
     for name,data,_ in output:
         with (outdir/name).open("xb") as f:
             f.write(data)
+    if preview:
+        cols=min(5,len(output));rows=(len(output)+cols-1)//cols
+        h=round(height*240/width)
+        sheet=Image.new("RGB",(cols*252+12,rows*(h+12)+12),"#182620")
+        for j,(_,data,_) in enumerate(output):
+            with Image.open(io.BytesIO(data)) as thumbnail:
+                sheet.paste(thumbnail.resize((240,h),Image.Resampling.LANCZOS),(12+(j%cols)*252,12+(j//cols)*(h+12)))
+        with preview_path.open("xb") as f:
+            sheet.save(f,"JPEG",quality=92)
     with (outdir/"report.json").open("x",encoding="utf-8") as f:
         json.dump(report,f,ensure_ascii=False,indent=2)
     return report

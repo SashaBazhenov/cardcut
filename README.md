@@ -1,12 +1,12 @@
-![Cardcut](brand/hero.svg)
+![Cardmaster](brand/cardmaster.svg)
 
-# Cardcut
+# Cardmaster
 
 Собирайте карточки Ozon и Wildberries из компактного JSON. Редактор работает локально, без GUI и без вызовов языковой модели.
 
-**ChatGPT** собирает вводные, анализирует исходники и конкурентов, пишет ТЗ и проверяет изображения. **Cardcut** вырезает товар, обрабатывает фото, размещает слои, применяет эффекты и экспортирует карточки. JSON хранит проект. Правка не требует перегенерировать всю серию.
+**ChatGPT** собирает вводные, анализирует исходники и конкурентов, пишет ТЗ и проверяет изображения. **Cardmaster** вырезает товар, обрабатывает фото, размещает слои, применяет эффекты и экспортирует карточки. JSON хранит проект. Правка не требует перегенерировать всю серию.
 
-В основе подход [Cinecut](https://github.com/isalikov/cinecut): команды и декларативный проект вместо ручной работы в GUI. Cardcut написан на Python. Это не форк Cinecut. Фирменная графика вдохновлена [референсом Cosmos](https://www.cosmos.so/e/995819672); знак и композиция оригинальные.
+В основе подход [Cinecut](https://github.com/isalikov/cinecut): команды и декларативный проект вместо ручной работы в GUI. Cardmaster написан на Python. Это не форк Cinecut. Версия 0.3.0 сохраняет команду `cardcut` и старый формат проектов.
 
 ## Запуск
 
@@ -85,3 +85,43 @@ cardcut render examples/template-project.json --out out-templates
 См. [библиотеку сеток](TEMPLATES.md) и [исследование карточек](RESEARCH.md).
 
 ![Five templates rendered at thumbnail size](brand/templates-demo.jpg)
+
+## Cardmaster 0.3.0
+
+Движок без интерфейса. Языковая модель готовит арт-дирекцию, факты и список исходников. Доступный генератор создаёт фон и сцены; CLI работает с готовыми файлами.
+
+```console
+python -m pip install .
+cardmaster styles
+cardmaster art-brief ozon --category stationery --product "Чёрный карандаш"
+cardmaster render examples/editorial/project.json --out out-editorial --preview
+cardmaster svg --icon eraser --out eraser.svg
+```
+
+Выберите `style`: `editorial`, `studio` или `workshop`. Старые проекты без `style` используют классические сетки. У пресетов разные композиции обложек: предметная плоскость, студийный модуль и сценический кадр. Тип слайда определяет композицию остальных карточек.
+
+У ручных слоёв есть формы, контуры Bézier, SVG-экспорт, иконки, градиент, обводка, независимые скругления, прозрачность и настройка межбуквенного и межстрочного интервала. Растровые слои поддерживают обрезку с точкой фокуса, вырезку, коррекцию, тени и скругления. Это автоматизация типовых операций, не полноценная замена Photoshop и Illustrator.
+
+[Арт-дирекция и источники](ART_DIRECTION.md) · [Спецификация слоёв](VECTOR.md)
+
+![Демосерия Cardmaster](brand/editorial-preview.jpg)
+
+![Три варианта обложки](brand/cover-styles.jpg)
+
+## Обложка с УТП и официальной маркировкой
+
+Режим `retail` добавляет 2–3 коротких подтверждённых тезиса и отдельные места для бренда и знаков. Он сохраняет чистую обложку как альтернативу. См. [схему обложки и правила маркировки](RETAIL_COVER.md).
+
+```console
+cardmaster render examples/retail/project.json --out out-retail --preview
+```
+
+## Коллекция Store
+
+Пять композиций с разной ролью кадра: белая витрина, двухтонная сцена, макро, сплит фактур и паттерн. Смотрите [наблюдения, типографику и правила](STORE_LAYOUTS.md).
+
+```console
+cardmaster render examples/store/collection.json --out out-store --preview
+```
+
+![Пять шаблонов Store](brand/store-preview.jpg)
