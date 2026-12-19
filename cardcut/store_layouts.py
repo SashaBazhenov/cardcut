@@ -79,10 +79,18 @@ def objects(entries,key,min_n,max_n):
 def build_store(project,slide,palette):
     require(project.get("market")!="ozon-fresh","Use the plain-photo profile for Ozon Fresh.")
     name=slide["template"]; cfg=STORE[name]; slots=slide.get("slots")
+    apple=project.get("style")=="apple"
     cover=slide.get("role")=="cover"
     require(slide.get("role") in cfg["roles"],f"Use {name} for: {', '.join(cfg['roles'])}.")
     require("layers" not in slide,"Use a template or manual layers, not both.")
     require(isinstance(slots,dict) and set(cfg["required"])<=set(slots)<=set(cfg["required"]+cfg["optional"]),f"Check the slots for {name}.")
+    if apple and name in {"store_macro","store_material_story","store_hero_crop"}:
+        key="product" if name=="store_hero_crop" else "macro"
+        crop=image_spec(slots[key]).get("crop")
+        require(isinstance(crop,list) and len(crop)==4 and all(type(v) in (int,float) for v in crop),
+                f"Use an explicit normalized crop for the Apple macro view in {name}.")
+        require(all(.625<=crop[i]<=.834 for i in (2,3)),
+                "Use a 62.5–83.3% source crop window, equivalent to 120–160% macro scale.")
     reason=slide.get("reason")
     require(isinstance(reason,str) and reason.strip(),"Explain why you selected the layout.")
     c=COLORS|palette
@@ -105,12 +113,25 @@ def build_store(project,slide,palette):
             if v["trim"]: v["trim_alpha"]=16
             if cover: require("crop" not in v,"Keep the complete product on a cover. Use a crop on a detail slide.")
         if hero and "crop" in v: v["crop_after_trim"]=True
-        layers.append(dict(type="image",box=b,fit=fit,clip_radius=radius,anchor=anchor,**v))
+        grounding={}
+        if apple and silhouette and fit=="contain":
+            if anchor=="center": anchor="bottom"
+            grounding["shadow"]={"type":"contact","opacity":.24}
+        layers.append(dict(type="image",box=b,fit=fit,clip_radius=radius,anchor=anchor,**grounding,**v))
     def asset(k,b,*args,**kw):
         pic(slots[k],b,*args,**kw)
     def make_text(v,box,size,fg,bg,bold=False,**extra):
-        return dict(type="text",box=box,size=size,color=legible(c.get(fg,fg),c.get(bg,bg)),bold=bold,
-                    tracking=-.013 if bold else 0,line_spacing=.10,font_family="inter",**v,**extra)
+        role=extra.get("layout_role")
+        if apple:
+            if role=="eyebrow":
+                size=.018
+            elif extra.get("text_id")=="store-headline":
+                size=max(.042,min(size,.052))
+            elif size<.042:
+                size=.024 if bold and size>=.034 else .022
+        typography=dict(tracking=-.013 if bold else 0,line_spacing=.10,font_family="inter")
+        typography.update(extra)
+        return dict(type="text",box=box,size=size,color=legible(c.get(fg,fg),c.get(bg,bg)),bold=bold,**v,**typography)
     def label(v,b,size,fg,bg,bold=False,**kwargs):
         layers.append(make_text(v,b,size,fg,bg,bold,**kwargs))
     def centered(v,b,size,fg,bg,bold=True,**data):
@@ -119,8 +140,9 @@ def build_store(project,slide,palette):
         x,w=GRID.span(start,count)
         return [x,y,w,h]
     def rule(x,y,w,bg="panel"):
-        # A divider is not a content container.
-        layers.append(dict(type="rect",box=[x,y,w,.00145],fill=legible(c["muted"],c[bg]),opacity=.22))
+        # A divider is not a content container. Apple role uses the specified hairline token.
+        layers.append(dict(type="rect",box=[x,y,w,.0015 if apple else .00145],
+                           fill="#D2D2D7" if apple else legible(c["muted"],c[bg]),opacity=1 if apple else .22))
     def icon(name,center,size,fg,bg):
         require(isinstance(name,str) and name in ICONS,"Choose a supported Cardmaster icon.")
         layers.append(glyph(name,center,size,width/height,legible(c[fg],c[bg])))
@@ -134,9 +156,17 @@ def build_store(project,slide,palette):
         main="light" if inverse else "ink"
         second="light" if inverse else "muted"
         if "kicker" in slots:
-            tag=make_text(copy_value(slots["kicker"],"kicker",26),[x,here,width,.039],.026,second,bg,True)
+            tag_copy=copy_value(slots["kicker"],"kicker",26)
+            if apple:
+                require(len(tag_copy["value"].split())<=2 and tag_copy["value"]==tag_copy["value"].upper(),
+                        "Use an uppercase eyebrow of one or two words for the Apple role.")
+            tag=make_text(tag_copy,[x,here,width,.039],.018 if apple else .026,second,bg,True,
+                          tracking=.08 if apple else -.013,layout_role="eyebrow")
             group.append(tag); here+=measure(tag)+.019
-        head=make_text(copy_value(slots["headline"],"headline",48),[x,here,width,.18],size,main,bg,
+        headline=copy_value(slots["headline"],"headline",48)
+        if apple:
+            require(len(headline["value"].split())<=4,"Keep the Apple hero headline to four words or fewer.")
+        head=make_text(headline,[x,here,width,.18],size,main,bg,
                        True,text_id="store-headline")
         group.append(head); here+=measure(head)
         if "caption" in slots:
@@ -204,7 +234,7 @@ def build_store(project,slide,palette):
             if slots.get("swatches"): variants(usable_bottom+.009)
         if facts:
             for b,v in zip(GRID.row(len(facts),.867,.067),facts):
-                layers.extend(badge(v,b,c["wash"],c["ink"],size=.024 if len(facts)==2 else .026))
+                layers.extend(badge(v,b,c["wash"],c["ink"],size=.022 if apple else (.024 if len(facts)==2 else .026)))
     elif name=="store_tone":
         rect([0,0,1,1],"wash"); stage=head_stage("wash",size=.067)
         seam=stage+(1-stage)*.59; rect([0,seam,1,1-seam],"deep")
@@ -330,7 +360,7 @@ def build_store(project,slide,palette):
             require(key not in seen,"Use distinct row titles."); seen.add(key)
             x,y,w,h=b; tag=v.get("tag"); inner=w-.072
             if not is_copy:
-                panel(b,"panel",radius=.14,stroke="wash")
+                panel(b,"panel",radius=.03 if apple else .14,stroke="wash")
             elif y>start+.001:
                 rule(x,y-.012,w,"paper")
             bg="paper" if is_copy else "panel"
@@ -338,7 +368,7 @@ def build_store(project,slide,palette):
             copyw=(w if is_copy else inner)-(.205 if tag else 0)
             if tag:
                 layers.extend(badge(copy_value(tag,"row tag",15),
-                                    [x+w-.211,y+(h-.057)/2,.175,.057],c["wash"],c["ink"],size=.025))
+                                    [x+w-.211,y+(h-.057)/2,.175,.057],c["wash"],c["ink"],size=.022 if apple else .025))
             t=make_text(title,[tx,0,copyw,.064],.040,"ink",bg,True)
             d=make_text(body,[tx,0,copyw,.095],.030,"muted",bg)
             th,dh=measure(t),measure(d); gap_copy=.014
@@ -373,7 +403,7 @@ def build_store(project,slide,palette):
             end_limit=.86 if "note" in slots else .923
             height_table=end_limit-stage
         tx,tw=GRID.span(0,12)
-        panel([tx,stage,tw,height_table],"panel",.048)
+        panel([tx,stage,tw,height_table],"panel",.03 if apple else .048)
         left=tx+.034; inner=tw-.068
         body_start=stage+.030; body_end=stage+height_table-.030
         keyw=inner*(.32 if matrix else .48)
@@ -499,4 +529,5 @@ def build_store(project,slide,palette):
         seam=stage+.62*(1-stage); rect([0,seam,1,1-seam],"wash")
         asset("product",[.07,seam+.012,.86,.97-seam],silhouette=True)
     return dict(role=slide["role"],template_id=name,template_reason=reason,background=c["paper"],layers=layers,layout_contract="store-v1",
+                **({"design_role":"principal-apple-v1"} if apple else {}),
                 **({"content_only":True} if name in TEXT_ONLY else {}))

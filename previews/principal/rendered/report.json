@@ -1,0 +1,63 @@
+{
+  "market": "ozon",
+  "profile_revision": "2026-12-19",
+  "files": [
+    {
+      "file": "01_cover.jpg",
+      "role": "cover",
+      "bytes": 454125,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_showcase",
+      "reason": "Показать целый силуэт на спокойном материальном фоне без рекламного шума."
+    },
+    {
+      "file": "02_detail.jpg",
+      "role": "detail",
+      "bytes": 452339,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_macro",
+      "reason": "Показать рельефную кромку крупным тактильным кадром вместо уменьшенного общего вида."
+    },
+    {
+      "file": "03_detail.jpg",
+      "role": "detail",
+      "bytes": 392081,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_lifestyle",
+      "reason": "Показать масштаб в спокойной среде; интерьер остаётся фоном, а не частью комплекта."
+    },
+    {
+      "file": "04_detail.jpg",
+      "role": "detail",
+      "bytes": 421264,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_material_story",
+      "reason": "Связать фактуру ткани с её реальным местом на целом изделии."
+    },
+    {
+      "file": "05_detail.jpg",
+      "role": "detail",
+      "bytes": 329296,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_photo_table",
+      "reason": "Сверить два подтверждённых материала на непрозрачной спокойной панели."
+    },
+    {
+      "file": "06_detail.jpg",
+      "role": "detail",
+      "bytes": 107890,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_feature_notes",
+      "reason": "Собрать три видимые конструктивные детали в строгую текстовую классификацию."
+    }
+  ],
+  "warnings": [],
+  "manual_review_required": true,
+  "preview": "preview.jpg"
+}

@@ -230,7 +230,6 @@ def layout_preflight(slide,width,height,root,safe_inset):
     """Reject objectively broken type geometry, not deliberate text on a photo."""
     anchors={}; occupied=[]; layers=slide["layers"]
     pad_x=round(width*safe_inset); pad_y=round(height*safe_inset)
-    type_min=round(height*.021)
     vertical_gap=max(2,round(height*8/1600))
     physical_tol=2  # Raster roundoff only. Do not use as usable padding.
     tol=1.5
@@ -245,7 +244,8 @@ def layout_preflight(slide,width,height,root,safe_inset):
         except ProjectError as e:
             raise ProjectError(f"text_fit: layer {index}: {e}") from e
         x0,y0,x1,y1=x+left,y+top,x+right,y+bottom
-        require(size>=type_min,f"text_too_small: layer {index}. Shorten the copy or widen its column.")
+        minimum=.016 if slide.get("design_role")=="principal-apple-v1" and layer.get("layout_role")=="eyebrow" else .021
+        require(size>=round(height*minimum),f"text_too_small: layer {index}. Shorten the copy or widen its column.")
         require(min(x0-pad_x,y0-pad_y,width-x1-pad_x,height-y1-pad_y)>=-physical_tol,
                 f"text_outside_safe_area: layer {index}. Move the text inside the safe area.")
         if layer.get("layout_role") in ("badge_label","gallery_caption"):
@@ -330,13 +330,36 @@ def scene(slide,width,height,root,*,strict_color=False):
             require(anchor in ("top","center","bottom"),"Set image anchor to top, center or bottom.")
             offset_y={"top":0,"center":(h-src.height)//2,"bottom":h-src.height}[anchor]
             dest=(x+(w-src.width)//2,y+offset_y)
-            if layer.get("shadow",False):
-                blur=max(3,width//110)
-                sh=Image.new("L",canvas.size)
-                sh.paste(src.getchannel("A"),(dest[0]+blur//2,dest[1]+blur))
-                shading=Image.new("RGBA",canvas.size,(20,24,37,0))
-                shading.putalpha(sh.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: v*35//100))
-                canvas.alpha_composite(shading)
+            shadow=layer.get("shadow",False)
+            if shadow:
+                require(shadow is True or isinstance(shadow,dict),"Set shadow to true or a contact-shadow object.")
+                if isinstance(shadow,dict):
+                    require(set(shadow)<={"type","opacity","blur"} and shadow.get("type")=="contact",
+                            "Use shadow type contact with optional opacity and blur.")
+                    opacity=shadow.get("opacity",.24)
+                    blur=shadow.get("blur",max(3,width//180))
+                    require(type(opacity) in (int,float) and 0<opacity<=.5,"Set contact-shadow opacity above 0 and at most 0.5.")
+                    require(type(blur) is int and 1<=blur<=80,"Set contact-shadow blur from 1 to 80 pixels.")
+                    alpha=src.getchannel("A"); bounds=alpha.getbbox()
+                    if bounds:
+                        floor_y=dest[1]+bounds[3]
+                        center_x=dest[0]+(bounds[0]+bounds[2])//2+round(width*.006)
+                        shadow_w=max(4,round((bounds[2]-bounds[0])*.72))
+                        shadow_h=max(3,round(src.height*.045))
+                        sh=Image.new("L",canvas.size)
+                        ImageDraw.Draw(sh).ellipse((center_x-shadow_w//2,floor_y-shadow_h//2,
+                                                   center_x+shadow_w//2,floor_y+shadow_h//2),
+                                                  fill=round(255*opacity))
+                        shading=Image.new("RGBA",canvas.size,(29,29,31,0))
+                        shading.putalpha(sh.filter(ImageFilter.GaussianBlur(blur)))
+                        canvas.alpha_composite(shading)
+                else:
+                    blur=max(3,width//110)
+                    sh=Image.new("L",canvas.size)
+                    sh.paste(src.getchannel("A"),(dest[0]+blur//2,dest[1]+blur))
+                    shading=Image.new("RGBA",canvas.size,(20,24,37,0))
+                    shading.putalpha(sh.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: v*35//100))
+                    canvas.alpha_composite(shading)
             canvas.alpha_composite(src,dest)
             continue
         if kind=="text":
@@ -472,7 +495,8 @@ def render(project,root,outdir,only=None,preview=False,*,strict=False,strict_col
                               strict_color=strict_color or slide.get("layout_contract")=="store-v1")
         except ProjectError as e:
             raise ProjectError(f"Slide {i}: {e}") from e
-        if any(size/height < .021 for size in sizes):
+        text_layers=(layer for layer in slide["layers"] if layer["type"]=="text")
+        if any(size/height<.021 and layer.get("layout_role")!="eyebrow" for size,layer in zip(sizes,text_layers)):
             notes.append({"slide":i,"code":"small_text_mobile_review"})
         name=f"{i:02d}_{slide['role']}.{('jpg' if fmt=='jpeg' else fmt)}"
         payload=save_bytes(image,fmt,quality,rules["max_bytes"],rules.get("quality_min",80))

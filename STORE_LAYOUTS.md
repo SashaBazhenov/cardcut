@@ -43,6 +43,17 @@ cardmaster render examples/store/retail-pack.json --out out-store --preview
 
 В примере Forma товар вымышленный, исходники демонстрационные. Фоновая сцена синтетическая; в ней показан исходный PNG колонки без перерисовки. Декор не входит в комплектацию.
 
+## Пресет `apple`: Principal Product Designer
+
+Полная роль находится в [PRINCIPAL_ROLE.md](PRINCIPAL_ROLE.md). Пресет применяет принципы премиальной предметной съёмки и editorial-типографики, но не копирует активы Apple.
+
+- Сначала оцените свет, ракурс, фон и края исходника. До вёрстки соберите нужные виды: Hero 3/4 View, Material Macro, Scale in Context и Lineup Comparison. Команда `cardmaster art-brief` возвращает этот список и точные промпты.
+- Оставьте не менее 35% спокойного пространства. Это визуальный критерий приёмки, а не автоматически измеряемая оценка эстетики.
+- Eyebrow: 0,018 высоты кадра, прописные буквы, 1–2 слова, tracking 0,08 em. Заголовок: 0,042–0,052, не более четырёх слов. Подписи и спецификации: 0,020–0,024.
+- Для `store_macro`, `store_material_story` и `store_hero_crop` задайте `crop` с шириной и высотой окна 0,625–0,833. Это соответствует масштабу 120–160% от исходного кадра.
+- Слоты товара с `contain` автоматически получают нижнюю опорную линию и `shadow: {"type":"contact","opacity":0.24}`. Не отключайте контактную тень без визуальной причины.
+- Разделители имеют высоту 0,0015 и цвет `#D2D2D7`. Панели таблиц и конфигураций используют радиус 0,03. Контраст текста по-прежнему блокируется при значении ниже 4,5:1.
+
 ## Система компоновки 0.5
 
 Вдохновение: [Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), [Icons](https://developer.apple.com/design/human-interface-guidelines/icons). Это перенос принципов на статичные карточки, а не размеры интерфейсных элементов Apple.

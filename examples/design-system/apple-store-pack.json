@@ -1,0 +1,200 @@
+{
+  "v": 1,
+  "style": "apple",
+  "market": "ozon",
+  "category": "audio",
+  "brief": "brief.txt",
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Показать целый силуэт на спокойном материальном фоне без рекламного шума.",
+      "slots": {
+        "product": {
+          "src": "assets/forma-cutout.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Колонка Forma",
+          "evidence": "brief.txt:2"
+        },
+        "kicker": {
+          "value": "АКУСТИКА",
+          "evidence": "brief.txt:2"
+        }
+      }
+    },
+    {
+      "template": "store_macro",
+      "role": "detail",
+      "reason": "Показать рельефную кромку крупным тактильным кадром вместо уменьшенного общего вида.",
+      "slots": {
+        "headline": {
+          "value": "Рифлёная грань",
+          "evidence": "brief.txt:2"
+        },
+        "kicker": {
+          "value": "ДИСК",
+          "evidence": "brief.txt:2"
+        },
+        "macro": {
+          "src": "assets/forma-dark-detail.jpg",
+          "crop": [0.17, 0.18, 0.66, 0.66],
+          "focus": [0.54, 0.52]
+        }
+      }
+    },
+    {
+      "template": "store_lifestyle",
+      "role": "detail",
+      "reason": "Показать масштаб в спокойной среде; интерьер остаётся фоном, а не частью комплекта.",
+      "slots": {
+        "scene": {
+          "src": "assets/forma-room.jpg",
+          "focus": [0.58, 0.55]
+        },
+        "headline": {
+          "value": "Forma в интерьере",
+          "evidence": "brief.txt:6"
+        },
+        "kicker": {
+          "value": "В ИНТЕРЬЕРЕ",
+          "evidence": "brief.txt:6"
+        },
+        "caption": {
+          "value": "Демонстрационная сцена у окна.",
+          "evidence": "brief.txt:6"
+        }
+      }
+    },
+    {
+      "template": "store_material_story",
+      "role": "detail",
+      "reason": "Связать фактуру ткани с её реальным местом на целом изделии.",
+      "slots": {
+        "headline": {
+          "value": "Ткань вблизи",
+          "evidence": "brief.txt:2"
+        },
+        "kicker": {
+          "value": "ФАСАД",
+          "evidence": "brief.txt:2"
+        },
+        "product": {
+          "src": "assets/forma-cutout.png",
+          "trim": true
+        },
+        "macro": {
+          "src": "assets/forma-materials.jpg",
+          "crop": [0.17, 0.20, 0.66, 0.66]
+        },
+        "icon": "weave",
+        "detail_title": {
+          "value": "Тканевая панель",
+          "evidence": "brief.txt:2"
+        },
+        "detail_body": {
+          "value": "Плетение видно на передней стороне.",
+          "evidence": "brief.txt:2"
+        }
+      }
+    },
+    {
+      "template": "store_photo_table",
+      "role": "detail",
+      "reason": "Сверить два подтверждённых материала на непрозрачной спокойной панели.",
+      "slots": {
+        "headline": {
+          "value": "Материалы Forma",
+          "evidence": "brief.txt:2"
+        },
+        "kicker": {
+          "value": "КОНСТРУКЦИЯ",
+          "evidence": "brief.txt:2"
+        },
+        "scene": {
+          "src": "assets/forma-room.jpg",
+          "focus": [0.58, 0.55]
+        },
+        "rows": [
+          {
+            "label": {
+              "value": "Фасад",
+              "evidence": "brief.txt:2"
+            },
+            "value": {
+              "value": "Тканевая панель",
+              "evidence": "brief.txt:2"
+            }
+          },
+          {
+            "label": {
+              "value": "Корпус",
+              "evidence": "brief.txt:2"
+            },
+            "value": {
+              "value": "Медный оттенок",
+              "evidence": "brief.txt:2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "template": "store_feature_notes",
+      "role": "detail",
+      "reason": "Собрать три видимые конструктивные детали в строгую текстовую классификацию.",
+      "slots": {
+        "headline": {
+          "value": "Детали Forma",
+          "evidence": "brief.txt:2"
+        },
+        "kicker": {
+          "value": "КОНСТРУКЦИЯ",
+          "evidence": "brief.txt:2"
+        },
+        "sections": [
+          {
+            "icon": "weave",
+            "title": {
+              "value": "Тканевый фасад",
+              "evidence": "brief.txt:2"
+            },
+            "body": {
+              "value": "На передней панели видно плетение.",
+              "evidence": "brief.txt:2"
+            }
+          },
+          {
+            "icon": "shell",
+            "title": {
+              "value": "Медный оттенок",
+              "evidence": "brief.txt:2"
+            },
+            "body": {
+              "value": "Тёплый цвет корпуса контрастирует с тканью.",
+              "evidence": "brief.txt:2"
+            }
+          },
+          {
+            "icon": "wheel",
+            "title": {
+              "value": "Поворотный диск",
+              "evidence": "brief.txt:2"
+            },
+            "body": {
+              "value": "Рельефная кромка на верхней грани.",
+              "evidence": "brief.txt:2"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

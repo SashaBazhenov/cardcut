@@ -3,6 +3,8 @@ from .engine import require
 from .components import badge
 
 STYLES = {
+ "apple": {"paper":"#F5F5F7","ink":"#1D1D1F","accent":"#BF4800","wash":"#E8ECEF",
+           "on_accent":"#FFFFFF","deep":"#1D1D1F","muted":"#6E6E73","panel":"#FFFFFF","light":"#F5F5F7"},
  "editorial": {"paper":"#F4F4E9","ink":"#12271F","accent":"#C8EE9D","wash":"#DDE9D7",
                "on_accent":"#152B20","deep":"#153B30","muted":"#4D6358","panel":"#FFFFFF","light":"#F3FCED"},
  "studio": {"paper":"#F4F2EE","ink":"#1E2431","accent":"#BBCDFF","wash":"#DDDDEB",
@@ -23,17 +25,35 @@ def variations(name,slots,c,style):
         if slot not in slots:return
         v=slots[slot]
         require(isinstance(v,dict) and set(v)=={"value","evidence"},f"Set value and evidence for {slot}.")
-        base("text",box,size=size,color=c[color],bold=weight,align=align,tracking=tracking,line_spacing=.11,**v)
+        extra={}
+        if style=="apple":
+            if slot=="eyebrow":
+                require(len(v["value"].split())<=2 and v["value"]==v["value"].upper(),
+                        "Use an uppercase eyebrow of one or two words for the Apple role.")
+                size=.018; tracking=.08; extra["layout_role"]="eyebrow"
+            elif slot=="headline":
+                require(len(v["value"].split())<=4,"Keep the Apple hero headline to four words or fewer.")
+                size=max(.042,min(size,.052))
+            else:
+                size=.024 if weight and size>=.034 else .022
+        base("text",box,size=size,color=c[color],bold=weight,align=align,tracking=tracking,line_spacing=.11,**v,**extra)
     def image(slot,box,fit="contain",rounded=0,shadow=False):
         if slot not in slots:return
         value=slots[slot]
         val={"src":value} if isinstance(value,str) else value
         require(isinstance(val,dict) and "src" in val and set(val)<={"src","trim","cutout","adjust","fit","focus"}, f"Use an image path or image object for {slot}.")
-        base("image",box,**({"fit":fit,"shadow":shadow,"clip_radius":rounded}|val))
+        options={"fit":fit,"shadow":shadow,"clip_radius":rounded}
+        if style=="apple" and slot in {"product","flatlay"} and val.get("fit",fit)=="contain":
+            options["shadow"]={"type":"contact","opacity":.24}
+            options["anchor"]="bottom"
+        base("image",box,**(options|val))
     def icon(name,box,color="ink"):
         base("icon",box,name=name,stroke=c[color],stroke_width=.067,optical=True)
     def rule(x,y,w,color="muted"):
-        shape([x,y,w,.0025],color,(0,0,0,0))
+        if style=="apple":
+            base("rect",[x,y,w,.0015],fill="#D2D2D7")
+        else:
+            shape([x,y,w,.0025],color,(0,0,0,0))
     def pill(slot,box,color="accent",ink="ink",size=.030):
         if slot not in slots:return
         v=slots[slot]
@@ -95,7 +115,7 @@ def variations(name,slots,c,style):
         text("caption",[.651,.737,.235,.145],.032,"light")
     elif name=="specs":
         grad([0,0,1,1],"deep","ink","diagonal")
-        text("eyebrow",[.075,.078,.85,.055],.027,"accent",True,tracking=.065)
+        text("eyebrow",[.075,.078,.85,.055],.027,"light" if style=="apple" else "accent",True,tracking=.065)
         text("headline",[.075,.152,.85,.136],.073,"light")
         shape([.065,.282,.87,.379],"wash",(.14,.14,.14,.14))
         image("product",[.13,.292,.74,.354],shadow=True)

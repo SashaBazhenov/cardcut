@@ -21,7 +21,7 @@ def catalog(name=None):
 def expand(project):
     require(isinstance(project,dict) and project.get("v")==1,"Set project version v to 1.")
     style=project.get("style","classic")
-    require(isinstance(style,str) and style in {"classic",*STYLES},"Choose classic, editorial, studio, or workshop.")
+    require(isinstance(style,str) and style in {"classic",*STYLES},"Choose classic, apple, editorial, studio, or workshop.")
     theme=project.get("theme",{})
     defaults=DEFAULT if style=="classic" else STYLES[style]
     require(isinstance(theme,dict) and set(theme)<=set(defaults),"Use a known theme color.")
@@ -68,7 +68,8 @@ def expand(project):
             continue
         if style!="classic":
             require("logo" not in slots or isinstance(project.get("brand"),dict) and project["brand"].get("logo_authorized") is True and bool(project["brand"].get("source")),"Record the logo rights and source before use.")
-            result.append({"role":slide["role"],"background":palette["paper"],"layers":variations(name,slots,palette,style),"template_id":name,"template_reason":reason})
+            result.append({"role":slide["role"],"background":palette["paper"],"layers":variations(name,slots,palette,style),"template_id":name,"template_reason":reason,
+                           **({"design_role":"principal-apple-v1"} if style=="apple" else {})})
             continue
         layers=[]
         for entry in rule["layers"]:

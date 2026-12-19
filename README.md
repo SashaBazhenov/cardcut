@@ -8,6 +8,19 @@
 
 В основе подход [Cinecut](https://github.com/isalikov/cinecut): команды и декларативный проект вместо ручной работы в GUI. Cardmaster написан на Python. Это не форк Cinecut. Версия 0.3.0 сохраняет команду `cardcut` и старый формат проектов.
 
+## Роль Principal Product Designer
+
+Проект включает [роль Principal Product Designer & Art Director](PRINCIPAL_ROLE.md). Она задаёт премиальную предметную фотографию, сдержанную типографику и проверяемую сетку без копирования активов Apple.
+
+Стиль `apple` использует палитру `#F5F5F7`, `#1D1D1F`, `#6E6E73` и `#BF4800`, трёхуровневую шкалу текста, контактные тени у вырезанных товаров и макрокадрирование 120–160%. Команда `art-brief` возвращает аудит исходников, список ракурсов и промпты с направленным светом, rim-светом и негативным пространством.
+
+```console
+cardmaster art-brief ozon --category audio --product "Колонка Forma"
+cardmaster render examples/design-system/apple-store-pack.json --out out-apple --preview --strict-layout --strict-color
+```
+
+Демонстрационный набор содержит шесть шаблонов Store. Товар вымышленный; исходники не предназначены для публикации как реальный SKU.
+
 ## Запуск
 
 Установите Python 3.10 или новее. Откройте папку проекта.
@@ -98,7 +111,7 @@ cardmaster render examples/editorial/project.json --out out-editorial --preview
 cardmaster svg --icon eraser --out eraser.svg
 ```
 
-Выберите `style`: `editorial`, `studio` или `workshop`. Старые проекты без `style` используют классические сетки. У пресетов разные композиции обложек: предметная плоскость, студийный модуль и сценический кадр. Тип слайда определяет композицию остальных карточек.
+Выберите `style`: `apple`, `editorial`, `studio` или `workshop`. Старые проекты без `style` используют классические сетки. Пресет `apple` включает роль Principal Product Designer. У пресетов разные композиции обложек: предметная плоскость, студийный модуль и сценический кадр. Тип слайда определяет композицию остальных карточек.
 
 У ручных слоёв есть формы, контуры Bézier, SVG-экспорт, иконки, градиент, обводка, независимые скругления, прозрачность и настройка межбуквенного и межстрочного интервала. Растровые слои поддерживают обрезку с точкой фокуса, вырезку, коррекцию, тени и скругления. Это автоматизация типовых операций, не полноценная замена Photoshop и Illustrator.
 
@@ -129,7 +142,7 @@ cardmaster render examples/store/retail-pack.json --out out-store --preview
 
 ### Система сеток и примеры 0.5
 
-[Смотрите 21 редактируемый пример](examples/design-system/README.md) и [правила Store](STORE_LAYOUTS.md#система-компоновки-05). Используйте варианты товара, галереи, плашки, пиктограммы, текстовые карточки и таблицы на одной сетке.
+[Смотрите 22 редактируемых примера](examples/design-system/README.md) и [правила Store](STORE_LAYOUTS.md#система-компоновки-05). Используйте варианты товара, галереи, плашки, пиктограммы, текстовые карточки и таблицы на одной сетке.
 
 Read the [mandatory layout contract](LAYOUT_CONTRACT.md) before you change the UI or a template. Store exports check text geometry by default. Add `--strict-layout` when you validate, review, or render a project that uses manual layers or legacy templates.
 

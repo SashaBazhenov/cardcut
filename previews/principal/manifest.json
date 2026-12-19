@@ -1,0 +1,22 @@
+{
+  "version": "0.5.4",
+  "role": "principal-apple-v1",
+  "style": "apple",
+  "source": "examples/design-system/apple-store-pack.json",
+  "plan": "previews/principal/apple-store-pack.plan.json",
+  "gallery": "previews/principal/apple-store-gallery.jpg",
+  "review": "previews/principal/design-review.json",
+  "render_report": "previews/principal/rendered/report.json",
+  "width": 1200,
+  "height": 1600,
+  "files": [
+    {"file": "01_cover.jpg", "template": "store_showcase"},
+    {"file": "02_detail.jpg", "template": "store_macro"},
+    {"file": "03_detail.jpg", "template": "store_lifestyle"},
+    {"file": "04_detail.jpg", "template": "store_material_story"},
+    {"file": "05_detail.jpg", "template": "store_photo_table"},
+    {"file": "06_detail.jpg", "template": "store_feature_notes"}
+  ],
+  "fictional_demo": true,
+  "warnings": []
+}

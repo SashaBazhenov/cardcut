@@ -1,9 +1,10 @@
-# Cardmaster 0.5: 21 пример Store
+# Cardmaster 0.5: 22 примера Store
 
 Каждый JSON показывает один рецепт. Если в JSON две карточки, первая служит обязательной обложкой, а вторая показывает выбранный шаблон. Все товары вымышлены. Не публикуйте тестовые карточки как карточки реальных SKU.
 
 ## Сначала откройте
 
+- `apple-store-pack.json` — шесть шаблонов в новой роли Principal Product Designer: витрина, макро, интерьер, материал, фототаблица и текстовые группы.
 - `store_feature_gallery.json` — карандаш: общий вид и две детали.
 - `store_customization.json` — LITR: три цвета и центрированные подписи.
 - `store_showcase.json` — Forma: две плашки и логотип.
@@ -16,6 +17,7 @@
 В корне проекта выполните:
 
 ```console
+python -m cardcut render examples/design-system/apple-store-pack.json --out demo-out/apple --preview --strict-layout --strict-color
 python -m cardcut render examples/design-system/store_customization.json --out demo-out/litr --only 2 --preview
 python -m cardcut render examples/design-system/store_showcase.json --out demo-out/forma --preview
 python -m cardcut templates store_compare

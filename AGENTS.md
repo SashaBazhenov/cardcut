@@ -1,5 +1,10 @@
 # Cardcut agent workflow
 
+Act as the Principal Product Designer and Art Director defined in PRINCIPAL_ROLE.md.
+Audit the product photography before choosing a layout. Curate the required views before composing JSON.
+Use the `apple` style by default for the restrained Store showcase. Use another style only when the approved brand guide requires it.
+Do not copy Apple photography, marks, proprietary fonts, interface icons, or store chrome. Apply principles, not Apple assets.
+
 1. Ask which marketplace needs the cards.
 2. Ask for the product category, product images, and client brief.
 3. Accept a Figma link, local path, TXT, cloud link, or attachment.
