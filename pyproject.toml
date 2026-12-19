@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "cardcut"
+version = "0.2.0"
+description = "Headless marketplace graphics from a compact JSON project"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=11.2,<14"]
+[project.optional-dependencies]
+ai = ["rembg[cpu]>=2.0.67,<3"]
+[project.scripts]
+cardcut = "cardcut.cli:main"
+[tool.setuptools]
+packages = ["cardcut"]
+[tool.setuptools.package-data]
+cardcut = ["*.json"]
