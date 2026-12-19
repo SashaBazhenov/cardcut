@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "Акустика",
+  "style": "studio",
+  "brief": "brief.txt",
+  "theme": {
+    "paper": "#F2F5ED",
+    "wash": "#E0E9D9",
+    "panel": "#FDFDF8",
+    "ink": "#1E3628",
+    "muted": "#48614C",
+    "deep": "#405F46",
+    "light": "#F6F8EE"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Identify the complete object before this demonstration.",
+      "slots": {
+        "product": {
+          "src": "assets/forma-speaker.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Колонка Forma",
+          "evidence": "brief.txt:2"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "store_lifestyle",
+      "reason": "Show the product within a real-size context; the desk and notebook are props.",
+      "slots": {
+        "scene": {
+          "src": "assets/forma-room.jpg"
+        },
+        "headline": {
+          "value": "На рабочем столе",
+          "evidence": "brief.txt:2"
+        }
+      }
+    }
+  ],
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  }
+}

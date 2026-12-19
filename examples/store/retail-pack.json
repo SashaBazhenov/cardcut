@@ -1,0 +1,128 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "audio",
+  "style": "studio",
+  "brief": "retail-brief.txt",
+  "theme": {
+    "paper": "#F2EDE3",
+    "panel": "#FAFAF5",
+    "ink": "#192B24",
+    "muted": "#4F5B53",
+    "light": "#FFFAF0",
+    "accent": "#9B4D32",
+    "wash": "#DFE7D9",
+    "deep": "#24382D",
+    "on_accent": "#FFFAF0"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Recognize the complete demo speaker and its two visible materials.",
+      "slots": {
+        "product": {
+          "src": "assets/speaker.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Колонка Forma",
+          "evidence": "retail-brief.txt:2"
+        },
+        "placement": "top",
+        "brand": {
+          "src": "assets/forma-mark.png",
+          "evidence": "retail-brief.txt:6",
+          "authorization": true
+        },
+        "features": [
+          {
+            "value": "Тканевый фасад",
+            "evidence": "retail-brief.txt:3"
+          },
+          {
+            "value": "Металлический корпус",
+            "evidence": "retail-brief.txt:3"
+          }
+        ]
+      }
+    },
+    {
+      "template": "store_lifestyle",
+      "role": "detail",
+      "reason": "Show the existing speaker in an imagined home setting. Keep the object photographic layer unchanged.",
+      "slots": {
+        "scene": {
+          "src": "assets/listening-room.png"
+        },
+        "product": {
+          "src": "assets/speaker.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "В домашнем\nинтерьере",
+          "evidence": "retail-brief.txt:5"
+        }
+      }
+    },
+    {
+      "template": "store_macro",
+      "role": "detail",
+      "reason": "Give the knurled control its own close photograph instead of a repeated full product shot.",
+      "slots": {
+        "macro": {
+          "src": "assets/dial.png",
+          "focus": [
+            0.57,
+            0.41
+          ]
+        },
+        "headline": {
+          "value": "Рифлёный диск",
+          "evidence": "retail-brief.txt:4"
+        },
+        "caption": {
+          "value": "На верхней панели",
+          "evidence": "retail-brief.txt:4"
+        }
+      }
+    },
+    {
+      "template": "store_split",
+      "role": "detail",
+      "reason": "Show exactly where each visible material appears. Use separate source crops, not a decorative pattern.",
+      "slots": {
+        "product": {
+          "src": "assets/speaker.png",
+          "trim": true
+        },
+        "texture1": {
+          "src": "assets/speaker.png",
+          "crop": [
+            0.3,
+            0.35,
+            0.33,
+            0.39
+          ]
+        },
+        "texture2": {
+          "src": "assets/dial.png",
+          "crop": [
+            0.642,
+            0.475,
+            0.254,
+            0.522
+          ]
+        },
+        "headline": {
+          "value": "Две фактуры",
+          "evidence": "retail-brief.txt:3"
+        },
+        "caption": {
+          "value": "Ткань спереди. Металл по краям.",
+          "evidence": "retail-brief.txt:3"
+        }
+      }
+    }
+  ]
+}

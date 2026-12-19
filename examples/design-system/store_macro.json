@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "style": "studio",
+  "market": "ozon",
+  "category": "audio",
+  "brief": "brief.txt",
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  },
+  "theme": {
+    "paper": "#171815",
+    "panel": "#252421",
+    "ink": "#F7F2E5",
+    "muted": "#CBBEA7",
+    "wash": "#D9C3A8",
+    "deep": "#6D3B24",
+    "light": "#FFF7EA",
+    "accent": "#F2AE7E"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Покажите колонку целиком. Сохраните форму, положение диска и плетение фасада.",
+      "slots": {
+        "headline": {
+          "value": "Колонка Forma",
+          "evidence": "brief.txt:2"
+        },
+        "product": {
+          "src": "assets/forma-cutout.png",
+          "trim": true
+        },
+        "kicker": {
+          "value": "АКУСТИКА",
+          "evidence": "brief.txt:2"
+        }
+      }
+    },
+    {
+      "template": "store_macro",
+      "role": "detail",
+      "reason": "В макромасштабе видно рифление, которое не читается на общей фотографии.",
+      "slots": {
+        "headline": {
+          "value": "Рифлёная грань",
+          "evidence": "brief.txt:4"
+        },
+        "kicker": {
+          "value": "ДИСК",
+          "evidence": "brief.txt:4"
+        },
+        "macro": {
+          "src": "assets/forma-dark-detail.jpg",
+          "crop": [
+            0.035,
+            0.25,
+            0.94,
+            0.74
+          ],
+          "focus": [
+            0.54,
+            0.52
+          ]
+        }
+      }
+    }
+  ]
+}

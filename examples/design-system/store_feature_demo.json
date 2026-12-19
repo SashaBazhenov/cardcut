@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "Канцелярия",
+  "style": "studio",
+  "brief": "brief.txt",
+  "theme": {
+    "paper": "#F1F0EB",
+    "wash": "#F5EBD9",
+    "panel": "#FCFBF8",
+    "ink": "#24322C",
+    "muted": "#455A51",
+    "deep": "#223731",
+    "light": "#F7FAEC"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Identify the complete object before this demonstration.",
+      "slots": {
+        "product": {
+          "src": "assets/pencil.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Карандаш с ластиком",
+          "evidence": "brief.txt:3"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "store_feature_demo",
+      "reason": "Show the verified visible eraser rather than an abstract icon.",
+      "slots": {
+        "demo": {
+          "src": "assets/eraser.jpg",
+          "focus": [
+            0.5,
+            0.58
+          ]
+        },
+        "headline": {
+          "value": "Ластик в торце",
+          "evidence": "brief.txt:3"
+        },
+        "caption": {
+          "value": "Крупный план детали",
+          "evidence": "brief.txt:3"
+        }
+      }
+    }
+  ],
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "market": "ozon",
+  "profile_revision": "2026-12-19",
+  "files": [
+    {
+      "file": "01_cover.jpg",
+      "role": "cover",
+      "bytes": 81309,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_showcase",
+      "reason": "Identify the complete object before this demonstration."
+    },
+    {
+      "file": "02_detail.jpg",
+      "role": "detail",
+      "bytes": 113711,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_feature_demo",
+      "reason": "Show the verified visible eraser rather than an abstract icon."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "recommended_extra_images"
+    }
+  ],
+  "manual_review_required": true,
+  "preview": "preview.jpg"
+}

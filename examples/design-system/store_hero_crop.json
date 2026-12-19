@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "style": "studio",
+  "market": "ozon",
+  "category": "stationery",
+  "brief": "brief.txt",
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  },
+  "theme": {
+    "paper": "#E2ECF6",
+    "panel": "#F2F6FA",
+    "ink": "#102D48",
+    "muted": "#3F5B72",
+    "wash": "#D3E6F3",
+    "deep": "#426386",
+    "light": "#FFFFFF",
+    "accent": "#285379"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Сохраните фото целиком в демонстрационном проекте. Эта служебная обложка не включена в каталог.",
+      "slots": {
+        "headline": {
+          "value": "Пишущий инструмент",
+          "evidence": "brief.txt:6"
+        },
+        "product": {
+          "src": "assets/pen-photo.jpg"
+        },
+        "placement": "bottom"
+      }
+    },
+    {
+      "template": "store_hero_crop",
+      "role": "detail",
+      "reason": "Намеренно обрежьте верх корпуса. Оставьте крупный наконечник и точку контакта с бумагой.",
+      "slots": {
+        "headline": {
+          "value": "В контакте\nс бумагой",
+          "evidence": "brief.txt:6"
+        },
+        "kicker": {
+          "value": "НАКОНЕЧНИК",
+          "evidence": "brief.txt:6"
+        },
+        "product": {
+          "src": "assets/pen-photo.jpg",
+          "crop": [
+            0.16,
+            0.3,
+            0.84,
+            0.7
+          ],
+          "focus": [
+            0.58,
+            0.85
+          ],
+          "trim": false
+        }
+      }
+    }
+  ]
+}

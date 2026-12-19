@@ -2,6 +2,7 @@
 from urllib.parse import urlparse
 from .engine import require
 from .vector import ICONS
+from .components import glyph, readable, surface
 
 MARK_KINDS={"technology","certification","origin"}
 
@@ -42,8 +43,8 @@ def expand_retail(project,slide,palette):
     tx=.39 if side=="right" else .075
     bx=.611 if side=="right" else .075
     L=[{"type":"image","src":slots["stage"],"box":[0,0,1,1],"fit":"cover"}]
-    def text(info,box,size,color,bold=True):
-        L.append({"type":"text","box":box,"size":size,"color":theme[color],"bold":bold,"tracking":-.012 if bold else 0,"line_spacing":.12,**info})
+    def text(info,box,size,color,bold=True,**extra):
+        L.append({"type":"text","box":box,"size":size,"color":theme[color],"bold":bold,"tracking":-.012 if bold else 0,"line_spacing":.12,**info,**extra})
     def asset(mark,box):
         L.append({"type":"image","box":box,"src":mark["src"],"fit":"contain","asset_provenance":mark})
     if brand is not None:
@@ -58,13 +59,17 @@ def expand_retail(project,slide,palette):
         icon=item.get("icon","check")
         require(isinstance(icon,str) and icon in ICONS,"Use a Cardmaster icon, not a simulated certification mark.")
         y=.375+i*.114
-        L.append({"type":"shape","shape":"rect","box":[bx,y,.314,.094],"corners":[.14,.14,.14,.14],
-          "fill":theme["panel"],"stroke":theme["small"],"stroke_width":.008,"opacity":.93})
-        L.append({"type":"icon","box":[bx+.018,y+.021,.048,.042],"name":icon,"stroke":theme["accent"],"stroke_width":.065})
-        text(core,[bx+.079,y+.016,.221,.047],.035,"text")
+        panel=[bx,y,.314,.094]
+        L.append(surface(panel,theme["panel"],radius=.23))
+        L.append(glyph(icon,(bx+.046,y+.047),.031,.75,readable(theme["accent"],theme["panel"])))
+        main=readable(theme["text"],theme["panel"]); secondary=readable(theme["small"],theme["panel"])
+        theme.update(badge_main=main,badge_detail=secondary)
         if "label" in item:
             label={"value":item["label"],"evidence":core["evidence"]}
-            text(proof_text(label,"benefit label",limit=28),[bx+.081,y+.057,.217,.033],.029,"small",False)
+            text(core,[bx+.079,y+.007,.218,.044],.031,"badge_main",valign="center")
+            text(proof_text(label,"benefit label",limit=28),[bx+.079,y+.054,.218,.031],.026,"badge_detail",False,valign="center")
+        else:
+            text(core,[bx+.079,y+.007,.218,.080],.031,"badge_main",valign="center")
     for j,mark in enumerate(marks):
         # The image is moved and fitted, but not redrawn or recolored.
         asset(mark,[tx+j*.218,.806,.20,.10])

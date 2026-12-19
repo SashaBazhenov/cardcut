@@ -1,5 +1,6 @@
 """Compose art-directed layouts without embedding product facts."""
 from .engine import require
+from .components import badge
 
 STYLES = {
  "editorial": {"paper":"#F4F4E9","ink":"#12271F","accent":"#C8EE9D","wash":"#DDE9D7",
@@ -30,14 +31,14 @@ def variations(name,slots,c,style):
         require(isinstance(val,dict) and "src" in val and set(val)<={"src","trim","cutout","adjust","fit","focus"}, f"Use an image path or image object for {slot}.")
         base("image",box,**({"fit":fit,"shadow":shadow,"clip_radius":rounded}|val))
     def icon(name,box,color="ink"):
-        base("icon",box,name=name,stroke=c[color],stroke_width=.065)
+        base("icon",box,name=name,stroke=c[color],stroke_width=.067,optical=True)
     def rule(x,y,w,color="muted"):
         shape([x,y,w,.0025],color,(0,0,0,0))
     def pill(slot,box,color="accent",ink="ink",size=.030):
         if slot not in slots:return
-        x,y,w,h=box
-        shape(box,color,(.22,.22,.22,.22))
-        text(slot,[x+.026,y+.022,w-.052,h-.027],size,ink)
+        v=slots[slot]
+        require(isinstance(v,dict) and set(v)=={"value","evidence"},f"Set value and evidence for {slot}.")
+        L.extend(badge(v,box,c[color],c[ink],size=size))
     def smallhead():
         if "logo" in slots:
             image("logo",[.075,.072,.22,.06])

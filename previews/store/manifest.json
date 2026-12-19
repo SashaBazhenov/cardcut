@@ -1,0 +1,161 @@
+{
+  "version": "0.5.3",
+  "commit": "de25666",
+  "pixel_size": [
+    1200,
+    1600
+  ],
+  "colorspace": "sRGB",
+  "strict_layout": true,
+  "strict_color": true,
+  "total": 21,
+  "cards": [
+    {
+      "index": 1,
+      "label": "Фактура и товар",
+      "template": "store_material_story",
+      "output": "cards/01_material_story.jpg",
+      "project": "source/store_material_story.json"
+    },
+    {
+      "index": 2,
+      "label": "Иконки и заголовки",
+      "template": "store_feature_notes",
+      "output": "cards/02_feature_notes.jpg",
+      "project": "source/store_feature_notes.json"
+    },
+    {
+      "index": 3,
+      "label": "Макрофактура",
+      "template": "store_macro",
+      "output": "cards/03_macro.jpg",
+      "project": "source/store_macro.json"
+    },
+    {
+      "index": 4,
+      "label": "Деталь крупно",
+      "template": "store_feature_demo",
+      "output": "cards/04_feature_demo.jpg",
+      "project": "source/store_feature_demo.json"
+    },
+    {
+      "index": 5,
+      "label": "Товар и пиктограммы",
+      "template": "store_icon_list",
+      "output": "cards/05_icon_list.jpg",
+      "project": "source/store_icon_list.json"
+    },
+    {
+      "index": 6,
+      "label": "Товар и компонент",
+      "template": "store_pairing",
+      "output": "cards/06_pairing.jpg",
+      "project": "source/store_pairing.json"
+    },
+    {
+      "index": 7,
+      "label": "Схема и товар",
+      "template": "store_illustrated",
+      "output": "cards/07_illustrated.jpg",
+      "project": "source/store_illustrated.json"
+    },
+    {
+      "index": 8,
+      "label": "Обложка",
+      "template": "store_showcase",
+      "output": "cards/08_showcase.jpg",
+      "project": "source/store_showcase.json"
+    },
+    {
+      "index": 9,
+      "label": "Две цветовые плоскости",
+      "template": "store_tone",
+      "output": "cards/09_tone.jpg",
+      "project": "source/store_tone.json"
+    },
+    {
+      "index": 10,
+      "label": "Намеренный крупный план",
+      "template": "store_hero_crop",
+      "output": "cards/10_hero_crop.jpg",
+      "project": "source/store_hero_crop.json"
+    },
+    {
+      "index": 11,
+      "label": "Три ракурса",
+      "template": "store_feature_gallery",
+      "output": "cards/11_feature_gallery.jpg",
+      "project": "source/store_feature_gallery.json"
+    },
+    {
+      "index": 12,
+      "label": "Текст поверх сцены",
+      "template": "store_lifestyle",
+      "output": "cards/12_lifestyle.jpg",
+      "project": "source/store_lifestyle.json"
+    },
+    {
+      "index": 13,
+      "label": "Сравнение фактур",
+      "template": "store_split",
+      "output": "cards/13_split.jpg",
+      "project": "source/store_split.json"
+    },
+    {
+      "index": 14,
+      "label": "Повтор фактуры",
+      "template": "store_pattern",
+      "output": "cards/14_pattern.jpg",
+      "project": "source/store_pattern.json"
+    },
+    {
+      "index": 15,
+      "label": "Три цвета",
+      "template": "store_customization",
+      "output": "cards/15_customization.jpg",
+      "project": "source/store_customization.json"
+    },
+    {
+      "index": 16,
+      "label": "Варианты в ряд",
+      "template": "store_lineup",
+      "output": "cards/16_lineup.jpg",
+      "project": "source/store_lineup.json"
+    },
+    {
+      "index": 17,
+      "label": "Конфигурации",
+      "template": "store_choice_stack",
+      "output": "cards/17_choice_stack.jpg",
+      "project": "source/store_choice_stack.json"
+    },
+    {
+      "index": 18,
+      "label": "Сравнение",
+      "template": "store_compare",
+      "output": "cards/18_compare.jpg",
+      "project": "source/store_compare.json"
+    },
+    {
+      "index": 19,
+      "label": "Таблица",
+      "template": "store_table",
+      "output": "cards/19_table.jpg",
+      "project": "source/store_table.json"
+    },
+    {
+      "index": 20,
+      "label": "Таблица на фото",
+      "template": "store_photo_table",
+      "output": "cards/20_photo_table.jpg",
+      "project": "source/store_photo_table.json"
+    },
+    {
+      "index": 21,
+      "label": "Только текст",
+      "template": "store_copy",
+      "output": "cards/21_copy.jpg",
+      "project": "source/store_copy.json"
+    }
+  ]
+}

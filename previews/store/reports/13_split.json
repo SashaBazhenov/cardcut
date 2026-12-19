@@ -1,0 +1,31 @@
+{
+  "market": "ozon",
+  "profile_revision": "2026-12-19",
+  "files": [
+    {
+      "file": "01_cover.jpg",
+      "role": "cover",
+      "bytes": 448690,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_showcase",
+      "reason": "Покажите колонку целиком. Сохраните форму, положение диска и плетение фасада."
+    },
+    {
+      "file": "02_detail.jpg",
+      "role": "detail",
+      "bytes": 608398,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_split",
+      "reason": "Сравните фактуры в отдельных окнах. Рядом оставьте цельный товар для масштаба."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "recommended_extra_images"
+    }
+  ],
+  "manual_review_required": true,
+  "preview": "preview.jpg"
+}

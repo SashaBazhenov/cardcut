@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "Аксессуары",
+  "style": "studio",
+  "brief": "brief.txt",
+  "theme": {
+    "paper": "#F0F5F4",
+    "wash": "#D1E1E0",
+    "panel": "#FFFFFF",
+    "ink": "#132E35",
+    "muted": "#486265",
+    "deep": "#305A61",
+    "light": "#F8FFFF"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Identify the complete object before this demonstration.",
+      "slots": {
+        "product": {
+          "src": "assets/bottle-olive.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Бутылка LITR",
+          "evidence": "brief.txt:4"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "store_pairing",
+      "reason": "Show two related parts and state that the cap is not a spare.",
+      "slots": {
+        "product": {
+          "src": "assets/cap.png",
+          "trim": true
+        },
+        "companion": {
+          "src": "assets/bottle-olive.png",
+          "trim": true
+        },
+        "note": {
+          "value": "Штатная крышка показана крупнее",
+          "evidence": "brief.txt:4"
+        },
+        "headline": {
+          "value": "Бутылка и крышка",
+          "evidence": "brief.txt:4"
+        }
+      }
+    }
+  ],
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  }
+}

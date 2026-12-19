@@ -1,0 +1,31 @@
+{
+  "market": "ozon",
+  "profile_revision": "2026-12-19",
+  "files": [
+    {
+      "file": "01_cover.jpg",
+      "role": "cover",
+      "bytes": 327869,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_showcase",
+      "reason": "Сохраните фото целиком в демонстрационном проекте. Эта служебная обложка не включена в каталог."
+    },
+    {
+      "file": "02_detail.jpg",
+      "role": "detail",
+      "bytes": 382256,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_hero_crop",
+      "reason": "Намеренно обрежьте верх корпуса. Оставьте крупный наконечник и точку контакта с бумагой."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "recommended_extra_images"
+    }
+  ],
+  "manual_review_required": true,
+  "preview": "preview.jpg"
+}

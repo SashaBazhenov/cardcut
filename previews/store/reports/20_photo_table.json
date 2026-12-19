@@ -1,0 +1,31 @@
+{
+  "market": "ozon",
+  "profile_revision": "2026-12-19",
+  "files": [
+    {
+      "file": "01_cover.jpg",
+      "role": "cover",
+      "bytes": 274316,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_showcase",
+      "reason": "Чистый фон и цельный силуэт идентифицируют товар. Два факта подтверждает исходный материал."
+    },
+    {
+      "file": "02_detail.jpg",
+      "role": "detail",
+      "bytes": 333699,
+      "width": 1200,
+      "height": 1600,
+      "template": "store_photo_table",
+      "reason": "Соединить контекстное фото с короткой таблицей без потери силуэта."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "recommended_extra_images"
+    }
+  ],
+  "manual_review_required": true,
+  "preview": "preview.jpg"
+}

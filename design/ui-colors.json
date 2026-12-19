@@ -1,0 +1,42 @@
+{
+  "light": {
+    "canvas": "#F5F5F7", "surface": "#FFFFFF", "raised": "#F0F2F6",
+    "text": "#18202B", "secondary": "#485365",
+    "link": "#004FAE", "action": "#005BC4", "onAction": "#FFFFFF",
+    "focus": "#5644B8", "controlBorder": "#697586", "divider": "#CFD4DD",
+    "selected": "#DCEBFF", "onSelected": "#132B4E",
+    "ready": "#08612F", "readySurface": "#E7F7EC",
+    "pending": "#6B4700", "pendingSurface": "#FFF2CF",
+    "blocked": "#A61D32", "blockedSurface": "#FDECEE"
+  },
+  "dark": {
+    "canvas": "#000000", "surface": "#181B21", "raised": "#242933",
+    "text": "#F4F6FA", "secondary": "#B9C4D6",
+    "link": "#A0CBFF", "action": "#9ECBFF", "onAction": "#0B2039",
+    "focus": "#CFBCFF", "controlBorder": "#8999AE", "divider": "#404754",
+    "selected": "#263B57", "onSelected": "#D8E8FF",
+    "ready": "#96E2AB", "readySurface": "#173327",
+    "pending": "#FFD98C", "pendingSurface": "#392D17",
+    "blocked": "#FFB6BD", "blockedSurface": "#462529"
+  },
+  "lightIncreased": {
+    "canvas": "#FFFFFF", "surface": "#FFFFFF", "raised": "#F7F7F7",
+    "text": "#08090C", "secondary": "#2A3241",
+    "link": "#003B83", "action": "#003E87", "onAction": "#FFFFFF",
+    "focus": "#3A2282", "controlBorder": "#394253", "divider": "#677183",
+    "selected": "#E1EFFF", "onSelected": "#0B2040",
+    "ready": "#003C1A", "readySurface": "#E9FAEC",
+    "pending": "#483000", "pendingSurface": "#FFF3CB",
+    "blocked": "#70081C", "blockedSurface": "#FFF0F1"
+  },
+  "darkIncreased": {
+    "canvas": "#000000", "surface": "#101216", "raised": "#181E26",
+    "text": "#FFFFFF", "secondary": "#E2E9F4",
+    "link": "#C8E4FF", "action": "#C5E2FF", "onAction": "#051329",
+    "focus": "#EDDCFF", "controlBorder": "#C1CDDC", "divider": "#9DAABD",
+    "selected": "#203650", "onSelected": "#EEF6FF",
+    "ready": "#C3FFD1", "readySurface": "#132D21",
+    "pending": "#FFE4A1", "pendingSurface": "#2F2615",
+    "blocked": "#FFCDD2", "blockedSurface": "#392125"
+  }
+}

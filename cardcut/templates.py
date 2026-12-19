@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import ImageColor
 from .engine import ProjectError, require
 from .art import STYLES, OPTIONAL, variations
+from .components import readable
 from .retail import expand_retail
 from .store_layouts import STORE, build_store
 
@@ -73,7 +74,10 @@ def expand(project):
         for entry in rule["layers"]:
             if "when" in entry and entry["when"] not in slots:
                 continue
-            layers.append(build(entry,slots,palette))
+            layer=build(entry,slots,palette)
+            if entry.get("valign")=="center" and layers and layers[-1].get("type")=="shape":
+                layer["color"]=readable(layer["color"],layers[-1]["fill"])
+            layers.append(layer)
         result.append({"role":slide["role"],"background":palette["paper"],"layers":layers,"template_id":name,"template_reason":reason})
     return project|{"slides":result}
 

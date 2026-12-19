@@ -1,12 +1,13 @@
 """Render approved asset layers. Do not generate product facts."""
 import io
+from itertools import combinations
 import json
 import os
 import re
 import warnings
 from functools import lru_cache
 from pathlib import Path
-from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageCms, ImageColor, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 Image.MAX_IMAGE_PIXELS = 40_000_000
 PROFILES = json.loads(Path(__file__).with_name("profiles.json").read_text(encoding="utf-8"))
@@ -26,11 +27,40 @@ def file_at(root, filename):
     require(not Path(filename).is_absolute() and p.is_relative_to(root) and p.is_file(), f"File must exist inside the project: {filename}")
     return p
 
+@lru_cache(maxsize=1)
+def srgb_bytes():
+    # LittleCMS creates a profile with the current timestamp. Freeze one profile
+    # so exports are byte-identical across consecutive processes.
+    return Path(__file__).with_name("standard-srgb.icc").read_bytes()
+
+
+@lru_cache(maxsize=1)
+def srgb_profile():
+    return ImageCms.getOpenProfile(io.BytesIO(srgb_bytes()))
+
+
 def image_at(path):
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         with Image.open(path) as source:
-            return ImageOps.exif_transpose(source).convert("RGBA")
+            src=ImageOps.exif_transpose(source)
+            embedded=src.info.get("icc_profile")
+            if not embedded:
+                require(src.mode not in {"CMYK","LAB"},
+                        f"Missing ICC profile for {src.mode} image: {path.name}. Convert it to sRGB.")
+                return src.convert("RGBA")
+            try:
+                origin=ImageCms.getOpenProfile(io.BytesIO(embedded))
+                converted=ImageCms.profileToProfile(src if src.mode in {"CMYK","LAB","L"} else src.convert("RGB"),
+                                                     origin,srgb_profile(),outputMode="RGB")
+            except (ImageCms.PyCMSError,OSError,ValueError) as e:
+                raise ProjectError(f"Cannot read or convert the ICC profile: {path.name}. Export the source as sRGB.") from e
+            alpha=src.getchannel("A") if "A" in src.getbands() else (
+                src.convert("RGBA").getchannel("A") if "transparency" in src.info else None)
+            result=converted.convert("RGBA")
+            if alpha is not None:
+                result.putalpha(alpha)
+            return result
 
 def box(layer, width, height):
     value = layer.get("box")
@@ -97,12 +127,15 @@ def effects(image, processing):
     return image
 
 @lru_cache(maxsize=128)
-def load_font(size, bold, custom=None):
+def load_font(size, bold, custom=None, family=None):
     options = [custom] if custom else [
         "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf",
         "C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf",
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Arial.ttf"
     ]
+    if family == "inter" and not custom:
+        packaged=Path(__file__).with_name("fonts") / ("Inter-Bold.ttf" if bold else "Inter-Regular.ttf")
+        options.insert(0,str(packaged))
     for value in options:
         try:
             return ImageFont.truetype(value,size)
@@ -120,15 +153,19 @@ def text_tile(layer,width,height,canvas_height,root,background):
     tile=Image.new("RGBA",(width,height))
     draw=ImageDraw.Draw(tile)
     bold=layer.get("bold",False)
+    family=layer.get("font_family")
+    require(family in (None,"inter"),"Use the built-in inter family or set a local TTF file.")
     custom=str(file_at(root,layer["font"])) if "font" in layer else None
     align=layer.get("align","left")
     require(align in {"left","center","right"},"Set text align to left, center, or right.")
+    valign=layer.get("valign","top")
+    require(valign in ("top","center","bottom"),"Set text valign to top, center, or bottom.")
     track=layer.get("tracking",0)
     lead=layer.get("line_spacing",.20)
     require(type(track) in (int,float) and -.03<=track<=.18,"Set tracking from -.03 to .18 em.")
     require(type(lead) in (int,float) and 0<=lead<=.65,"Set line spacing from 0 to .65 em.")
     for size in range(requested,max(8,round(requested*.65))-1,-1):
-        font=load_font(size,bool(bold),custom)
+        font=load_font(size,bool(bold),custom,family)
         spacing=round(size*track)
         def length(value):
             return draw.textlength(value,font=font)+max(0,len(value)-1)*spacing
@@ -159,15 +196,91 @@ def text_tile(layer,width,height,canvas_height,root,background):
                     for ch in line:
                         draw.text((round(off),y),ch,font=font,fill=color)
                         off+=draw.textlength(ch,font=font)+spacing
+            if valign != "top":
+                ink=tile.getchannel("A").getbbox()
+                if ink:
+                    fragment=tile.crop(ink)
+                    vx=(width-fragment.width)//2 if align=="center" else ink[0]
+                    vy=(height-fragment.height)//2 if valign=="center" else height-fragment.height if valign=="bottom" else ink[1]
+                    tile=Image.new("RGBA",(width,height))
+                    tile.alpha_composite(fragment,(vx,vy))
             return tile,size
     raise ProjectError("Text does not fit. Shorten it or use a larger box.")
 
-def scene(slide,width,height,root):
+def place_text(layer,width,height,root,background,anchors):
+    """Resolve the same glyph box for preview, preflight and final render."""
+    x,y,w,h=box(layer,width,height)
+    tile,size=text_tile(layer,w,h,height,root,background)
+    ink=tile.getchannel("A").getbbox()
+    require(ink is not None,"Text must have visible glyphs.")
+    if "flow" in layer:
+        flow=layer["flow"]
+        target=flow["after"]
+        require(target in anchors,"Place the text anchor before the dependent text.")
+        y=anchors[target]+round(flow["gap"]*height)-ink[1]
+        require(y+ink[3]<=round(flow.get("limit",1)*height),
+                "Connected text does not fit before the next block. Shorten the title or caption.")
+        tile=tile.crop((0,0,w,ink[3]))
+    if "text_id" in layer:
+        anchors[layer["text_id"]]=y+ink[3]
+    return x,y,tile,size,ink
+
+
+def layout_preflight(slide,width,height,root,safe_inset):
+    """Reject objectively broken type geometry, not deliberate text on a photo."""
+    anchors={}; occupied=[]; layers=slide["layers"]
+    pad_x=round(width*safe_inset); pad_y=round(height*safe_inset)
+    type_min=round(height*.021)
+    vertical_gap=max(2,round(height*8/1600))
+    physical_tol=2  # Raster roundoff only. Do not use as usable padding.
+    tol=1.5
+    for index,layer in enumerate(layers,1):
+        if layer["type"]!="text":
+            continue
+        alpha=layer.get("opacity",1)
+        require(type(alpha) in (int,float) and 0<alpha<=1,f"text_hidden: layer {index}. Use visible text.")
+        try:
+            x,y,_,size,(left,top,right,bottom)=place_text(
+                layer,width,height,root,slide.get("background","#ffffff"),anchors)
+        except ProjectError as e:
+            raise ProjectError(f"text_fit: layer {index}: {e}") from e
+        x0,y0,x1,y1=x+left,y+top,x+right,y+bottom
+        require(size>=type_min,f"text_too_small: layer {index}. Shorten the copy or widen its column.")
+        require(min(x0-pad_x,y0-pad_y,width-x1-pad_x,height-y1-pad_y)>=-physical_tol,
+                f"text_outside_safe_area: layer {index}. Move the text inside the safe area.")
+        if layer.get("layout_role") in ("badge_label","gallery_caption"):
+            require(index>=2,f"layout_pair: layer {index} has no paired component.")
+            pair=layers[index-2]
+            px,py,pw,ph=box(pair,width,height)
+            require(abs((x0+x1)/2-(px+pw/2))<=tol,
+                    f"text_off_center: layer {index}. Center it on the paired component.")
+            if layer["layout_role"]=="badge_label":
+                require(pair["type"]=="shape" and pair.get("radius")==.5,
+                        f"badge_shape: layer {index}. Use the shared capsule component.")
+                require(abs((y0+y1)/2-(py+ph/2))<=tol,
+                        f"text_off_center: layer {index}. Center it vertically in the capsule.")
+                require(x0>=px+round(width*.008) and x1<=px+pw-round(width*.008),
+                        f"badge_text_no_padding: layer {index}. Shorten the label.")
+            else:
+                require(pair["type"]=="image" and y0>=py+ph,
+                        f"gallery_caption_position: layer {index}. Put the label below its photo.")
+        occupied.append((index,x0,y0,x1,y1))
+    for (i,x0,y0,x1,y1),(j,u0,v0,u1,v1) in combinations(occupied,2):
+        if min(x1,u1)<=max(x0,u0):
+            continue
+        gap=max(y0,v0)-min(y1,v1)
+        if gap<0:
+            raise ProjectError(f"text_overlap: layers {i} and {j}. Separate the text blocks.")
+        if gap<vertical_gap:
+            raise ProjectError(f"text_gap: layers {i} and {j}. Increase the visible vertical gap.")
+
+
+def scene(slide,width,height,root,*,strict_color=False):
     content=slide["layers"]
     canvas=Image.new("RGBA",(width,height),slide.get("background","#ffffff"))
     actual_text=[]
     anchors={}
-    for layer in content:
+    for index,layer in enumerate(content,1):
         kind=layer["type"]
         x,y,w,h=box(layer,width,height)
         tile=Image.new("RGBA",(w,h))
@@ -175,18 +288,30 @@ def scene(slide,width,height,root):
         require(type(alpha) in (int,float) and 0<=alpha<=1,"Set opacity from 0 to 1.")
         if kind=="image":
             src=image_at(file_at(root,layer["src"]))
-            if "crop" in layer:
-                l,t,cw,ch=box({"box":layer["crop"]},src.width,src.height)
-                src=src.crop((l,t,l+cw,t+ch))
+            def crop_asset(im):
+                l,t,cw,ch=box({"box":layer["crop"]},im.width,im.height)
+                return im.crop((l,t,l+cw,t+ch))
+            if "crop" in layer and not layer.get("crop_after_trim"):
+                src=crop_asset(src)
             if "cutout" in layer:
                 cut=layer["cutout"]
                 require(isinstance(cut,dict),"Set cutout to an object.")
                 mask=image_at(file_at(root,cut["file"])) if cut.get("method")=="mask" else None
                 src=extract(src,cut.get("method","flat"),cut.get("tolerance",35),mask)
             if layer.get("trim",False):
-                bounds=src.getchannel("A").getbbox()
+                channel=src.getchannel("A")
+                if "trim_alpha" in layer:
+                    threshold=layer["trim_alpha"]
+                    require(type(threshold) is int and 1<=threshold<=255,"Use a silhouette threshold from 1 to 255.")
+                    channel=channel.point(lambda value: 255 if value>=threshold else 0)
+                bounds=channel.getbbox()
                 require(bounds is not None,"The image is empty.")
+                if "trim_alpha" in layer:
+                    # Keep the antialiased edge; ignore near-invisible noise far outside the silhouette.
+                    bounds=(max(0,bounds[0]-2),max(0,bounds[1]-2),min(src.width,bounds[2]+2),min(src.height,bounds[3]+2))
                 src=src.crop(bounds)
+            if "crop" in layer and layer.get("crop_after_trim"):
+                src=crop_asset(src)
             src=effects(src,layer.get("adjust",{}))
             fit=layer.get("fit","contain")
             require(fit in ("contain","cover"),"Set image fit to contain or cover.")
@@ -201,7 +326,10 @@ def scene(slide,width,height,root):
                 src.putalpha(ImageChops.multiply(src.getchannel("A"),mask))
             if alpha<1:
                 src.putalpha(src.getchannel("A").point(lambda v:round(v*alpha)))
-            dest=(x+(w-src.width)//2,y+(h-src.height)//2)
+            anchor=layer.get("anchor","center")
+            require(anchor in ("top","center","bottom"),"Set image anchor to top, center or bottom.")
+            offset_y={"top":0,"center":(h-src.height)//2,"bottom":h-src.height}[anchor]
+            dest=(x+(w-src.width)//2,y+offset_y)
             if layer.get("shadow",False):
                 blur=max(3,width//110)
                 sh=Image.new("L",canvas.size)
@@ -212,11 +340,21 @@ def scene(slide,width,height,root):
             canvas.alpha_composite(src,dest)
             continue
         if kind=="text":
-            tile,size=text_tile(layer,w,h,height,root,slide.get("background","#fff"))
+            x,y,tile,size,_=place_text(layer,width,height,root,slide.get("background","#fff"),anchors)
             actual_text.append(size)
         elif kind in {"shape","path","icon","gradient"}:
             from .vector import render_vector
             tile=render_vector(layer,w,h,width,root)
+            if kind=="icon" and layer.get("optical"):
+                a=tile.getchannel("A")
+                b=a.point(lambda v: 255 if v>24 else 0).getbbox()
+                if b:
+                    # Optical normalization: match the longest visible dimension,
+                    # preserve the original aspect, and keep all strokes in frame.
+                    b=(max(0,b[0]-1),max(0,b[1]-1),min(w,b[2]+1),min(h,b[3]+1))
+                    mark=ImageOps.contain(tile.crop(b),(max(1,round(w*.81)),max(1,round(h*.81))),Image.Resampling.LANCZOS)
+                    tile=Image.new("RGBA",(w,h))
+                    tile.alpha_composite(mark,((w-mark.width)//2,(h-mark.height)//2))
         else:
             draw=ImageDraw.Draw(tile)
             fill=layer.get("fill","#d9e0ec")
@@ -227,28 +365,19 @@ def scene(slide,width,height,root):
                 draw.ellipse(shape,fill=fill)
             elif kind=="line":
                 draw.line((0,h//2,w-1,h//2),fill=fill,width=max(1,min(w,h)))
+        if kind=="text" and strict_color:
+            from .color_contract import text_contrast
+            low=text_contrast(canvas,tile,x,y,layer.get("color","#161a22"),alpha)
+            require(low>=4.5,
+                    f"text_contrast: layer {index}: {low:.2f}:1 < 4.5:1. Use a contrasting text color or a solid panel.")
         if alpha<1:
             tile.putalpha(tile.getchannel("A").point(lambda v:round(v*alpha)))
-        if kind=="text" and ("text_id" in layer or "flow" in layer):
-            ink=tile.getchannel("A").getbbox()
-            require(ink is not None,"Anchored text must be visible.")
-            if "flow" in layer:
-                flow=layer["flow"]
-                target=flow["after"]
-                require(target in anchors,"Place the text anchor before the dependent text.")
-                y=anchors[target]+round(flow["gap"]*height)-ink[1]
-                limit=round(flow.get("limit",1)*height)
-                require(y+ink[3]<=limit,"Connected text does not fit before the next block. Shorten the title or caption.")
-                # Composite the visible part, not the reserved height below the last glyph.
-                tile=tile.crop((0,0,w,ink[3]))
-            if "text_id" in layer:
-                anchors[layer["text_id"]]=y+ink[3]
         canvas.alpha_composite(tile,(x,y))
     rgb=Image.new("RGB",canvas.size,"white")
     rgb.paste(canvas,mask=canvas.getchannel("A"))
     return rgb,actual_text
 
-def inspect(project,root):
+def inspect(project,root,*,strict=False,only=None):
     require(isinstance(project,dict) and project.get("v")==1,"Set project version v to 1.")
     require(isinstance(project.get("brief"),str) and bool(project["brief"].strip()),"Add the client brief or its local reference to the project.")
     market=project.get("market")
@@ -275,7 +404,10 @@ def inspect(project,root):
         require(isinstance(slide,dict) and slide.get("role")==("cover" if i==1 else "detail"),"Put one cover first. Set the other roles to detail.")
         layers=slide.get("layers")
         require(isinstance(layers,list) and 1<=len(layers)<=120,"Use 1 to 120 layers per slide.")
-        require(any(isinstance(layer,dict) and layer.get("type")=="image" for layer in layers),"Add a product image to each slide.")
+        text_detail=(i>1 and not rules.get("photo_only") and slide.get("content_only") is True
+                     and any(isinstance(layer,dict) and layer.get("type")=="text" for layer in layers))
+        require(text_detail or any(isinstance(layer,dict) and layer.get("type")=="image" for layer in layers),
+                "Add a product image, or use a text-only layout for a detail slide.")
         text_ids=set()
         for layer in layers:
             require(isinstance(layer,dict) and layer.get("type") in KINDS,"Choose a supported layer type.")
@@ -308,20 +440,25 @@ def inspect(project,root):
                     notes.append({"slide":i,"code":"text_near_edge"})
                 if i==1 and market=="ozon" and y/height<.16 and x/width<.28:
                     notes.append({"slide":i,"code":"review_ozon_badge_area"})
+        if (only is None or i==only) and (strict or project.get("strict_layout") is True or slide.get("layout_contract")=="store-v1"):
+            try:
+                layout_preflight(slide,width,height,root,rules["safe_inset"])
+            except ProjectError as e:
+                raise ProjectError(f"Slide {i}: {e}") from e
     return width,height,fmt,quality,notes
 
 def save_bytes(image,fmt,quality,budget,quality_floor):
     for q in list(range(quality,quality_floor-1,-3))+[quality_floor]:
         out=io.BytesIO()
-        image.save(out,fmt.upper(),**({"optimize":True} if fmt=="png" else {"quality":q}))
+        image.save(out,fmt.upper(),icc_profile=srgb_bytes(),**({"optimize":True} if fmt=="png" else {"quality":q}))
         if out.tell() <= budget:
             return out.getvalue()
         if fmt=="png":
             break
     raise ProjectError("The file exceeds the profile size limit. Use JPEG or reduce dimensions.")
 
-def render(project,root,outdir,only=None,preview=False):
-    width,height,fmt,quality,notes=inspect(project,root)
+def render(project,root,outdir,only=None,preview=False,*,strict=False,strict_color=False):
+    width,height,fmt,quality,notes=inspect(project,root,strict=strict,only=only)
     rules=profile(project["market"])
     slides=project["slides"]
     require(only is None or 1<=only<=len(slides),"Select an existing slide.")
@@ -330,7 +467,11 @@ def render(project,root,outdir,only=None,preview=False):
     for i,slide in enumerate(slides,1):
         if only is not None and i!=only:
             continue
-        image,sizes=scene(slide,width,height,root)
+        try:
+            image,sizes=scene(slide,width,height,root,
+                              strict_color=strict_color or slide.get("layout_contract")=="store-v1")
+        except ProjectError as e:
+            raise ProjectError(f"Slide {i}: {e}") from e
         if any(size/height < .021 for size in sizes):
             notes.append({"slide":i,"code":"small_text_mobile_review"})
         name=f"{i:02d}_{slide['role']}.{('jpg' if fmt=='jpeg' else fmt)}"
@@ -362,7 +503,7 @@ def render(project,root,outdir,only=None,preview=False):
             with Image.open(io.BytesIO(data)) as thumbnail:
                 sheet.paste(thumbnail.resize((240,h),Image.Resampling.LANCZOS),(12+(j%cols)*252,12+(j//cols)*(h+12)))
         with preview_path.open("xb") as f:
-            sheet.save(f,"JPEG",quality=92)
+            sheet.save(f,"JPEG",quality=92,icc_profile=srgb_bytes())
     with (outdir/"report.json").open("x",encoding="utf-8") as f:
         json.dump(report,f,ensure_ascii=False,indent=2)
     return report

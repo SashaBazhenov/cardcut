@@ -1,0 +1,95 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "Канцелярия",
+  "style": "studio",
+  "brief": "brief.txt",
+  "theme": {
+    "paper": "#F1F0EB",
+    "wash": "#F5EBD9",
+    "panel": "#FCFBF8",
+    "ink": "#162F27",
+    "muted": "#455A51",
+    "deep": "#223731",
+    "light": "#F7FAEC"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Identify the complete object before this demonstration.",
+      "slots": {
+        "product": {
+          "src": "assets/pencil.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Карандаш с ластиком",
+          "evidence": "brief.txt:3"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "store_feature_gallery",
+      "reason": "Show different evidence in each frame, with labels at the same visual scale.",
+      "slots": {
+        "items": [
+          {
+            "image": {
+              "src": "assets/pencil-scene.jpg",
+              "focus": [
+                0.5,
+                0.55
+              ]
+            },
+            "label": {
+              "value": "Общий вид",
+              "evidence": "brief.txt:3"
+            }
+          },
+          {
+            "image": {
+              "src": "assets/tip.jpg",
+              "focus": [
+                0.5,
+                0.49
+              ]
+            },
+            "label": {
+              "value": "Наконечник",
+              "evidence": "brief.txt:3"
+            }
+          },
+          {
+            "image": {
+              "src": "assets/eraser.jpg",
+              "focus": [
+                0.48,
+                0.5
+              ]
+            },
+            "label": {
+              "value": "Ластик",
+              "evidence": "brief.txt:3"
+            }
+          }
+        ],
+        "headline": {
+          "value": "Карандаш в деталях",
+          "evidence": "brief.txt:3"
+        },
+        "kicker": {
+          "value": "ТРИ РАКУРСА",
+          "evidence": "brief.txt:3"
+        }
+      }
+    }
+  ],
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  }
+}

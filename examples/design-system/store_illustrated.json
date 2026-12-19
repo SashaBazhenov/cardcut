@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "Аксессуары",
+  "style": "studio",
+  "brief": "brief.txt",
+  "theme": {
+    "paper": "#F2F5ED",
+    "wash": "#E0E9D9",
+    "panel": "#FDFDF8",
+    "ink": "#1E3628",
+    "muted": "#48614C",
+    "deep": "#405F46",
+    "light": "#F6F8EE"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Identify the complete object before this demonstration.",
+      "slots": {
+        "product": {
+          "src": "assets/bottle-olive.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Бутылка LITR",
+          "evidence": "brief.txt:4"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "store_illustrated",
+      "reason": "Keep the diagram distinct from the product image; do not imply precise dimensions.",
+      "slots": {
+        "product": {
+          "src": "assets/bottle-olive.png",
+          "trim": true
+        },
+        "illustration": {
+          "src": "assets/lid-schema.png"
+        },
+        "headline": {
+          "value": "Как закрывается бутылка",
+          "evidence": "brief.txt:5"
+        },
+        "caption": {
+          "value": "Крышка навинчивается",
+          "evidence": "brief.txt:4"
+        }
+      }
+    }
+  ],
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  }
+}

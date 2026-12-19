@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "style": "studio",
+  "market": "ozon",
+  "category": "audio",
+  "brief": "brief.txt",
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  },
+  "theme": {
+    "paper": "#F8F4EF",
+    "panel": "#FBF9F6",
+    "ink": "#332A24",
+    "muted": "#675246",
+    "wash": "#EFE4D6",
+    "deep": "#A76040",
+    "light": "#FFFAF4",
+    "accent": "#A04D2C"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Чистый фон и цельный силуэт идентифицируют товар. Два факта подтверждает исходный материал.",
+      "slots": {
+        "headline": {
+          "value": "Колонка Forma",
+          "evidence": "brief.txt:2"
+        },
+        "product": {
+          "src": "assets/forma-cutout.png",
+          "trim": true
+        },
+        "brand": {
+          "src": "assets/forma-mark.png",
+          "evidence": "brief.txt:5",
+          "authorization": true
+        },
+        "features": [
+          {
+            "value": "Тканевый фасад",
+            "evidence": "brief.txt:3"
+          },
+          {
+            "value": "Металлический корпус",
+            "evidence": "brief.txt:3"
+          }
+        ]
+      }
+    },
+    {
+      "role": "detail",
+      "template": "store_table",
+      "reason": "Назвать материал или видимые особенности каждой части.",
+      "slots": {
+        "headline": {
+          "value": "Из чего состоит Forma",
+          "evidence": "brief.txt:2"
+        },
+        "kicker": {
+          "value": "КОНСТРУКЦИЯ",
+          "evidence": "brief.txt:2"
+        },
+        "rows": [
+          {
+            "label": {
+              "value": "Фасад",
+              "evidence": "brief.txt:2"
+            },
+            "value": {
+              "value": "Тканевая панель",
+              "evidence": "brief.txt:2"
+            }
+          },
+          {
+            "label": {
+              "value": "Корпус",
+              "evidence": "brief.txt:2"
+            },
+            "value": {
+              "value": "Медный оттенок",
+              "evidence": "brief.txt:2"
+            }
+          },
+          {
+            "label": {
+              "value": "Диск",
+              "evidence": "brief.txt:2"
+            },
+            "value": {
+              "value": "Рифлёная кромка",
+              "evidence": "brief.txt:2"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@ from .engine import PROFILES, ProjectError, extract, image_at, inspect, profile,
 from .templates import catalog, expand
 from .art import STYLES
 from .direction import create_direction
+from .design_review import inspect_design
 
 INTAKE = [
     "Which marketplace: Ozon, Wildberries, or Ozon Fresh?",
@@ -44,11 +45,13 @@ def main(argv=None):
     p.add_argument("--out",type=Path,required=True)
     p=sub.add_parser("rules",help="Return the selected export profile.")
     p.add_argument("market",choices=MARKETS)
-    for command in ("validate","render"):
+    for command in ("validate","render","review"):
         p=sub.add_parser(command)
         p.add_argument("project",type=Path)
+        p.add_argument("--strict-layout",action="store_true",help="Reject typography geometry failures, including on non-Store cards.")
         if command=="render":
             p.add_argument("--out",required=True,type=Path)
+            p.add_argument("--strict-color",action="store_true",help="Reject insufficient contrast behind text, including on non-Store cards.")
             p.add_argument("--only",type=int,help="Render one slide by its 1-based index.")
             p.add_argument("--preview",action="store_true",help="Write a 240 px-wide preview per slide in a contact sheet.")
     p=sub.add_parser("cutout",help="Remove a background and write a transparent PNG.")
@@ -95,18 +98,22 @@ def main(argv=None):
                 result.save(f,"PNG")
             emit({"file":str(args.output),"width":result.width,"height":result.height})
             return 0
-        project=json.loads(args.project.read_text(encoding="utf-8"))
-        project=expand(project)
+        brief=json.loads(args.project.read_text(encoding="utf-8"))
+        project=expand(brief)
         root=args.project.resolve().parent
+        if args.cmd=="review":
+            inspect(project,root,strict=args.strict_layout)
+            emit(inspect_design(brief,project))
+            return 0
         if args.cmd=="plan":
             inspect(project,root)
             emit(project)
             return 0
         if args.cmd=="validate":
-            width,height,fmt,q,notes=inspect(project,root)
+            width,height,fmt,q,notes=inspect(project,root,strict=args.strict_layout)
             emit({"valid":True,"width":width,"height":height,"format":fmt,"quality":q,"warnings":notes,"manual_review_required":True})
         else:
-            emit(render(project,root,args.out,args.only,args.preview))
+            emit(render(project,root,args.out,args.only,args.preview,strict=args.strict_layout,strict_color=args.strict_color))
         return 0
     except (ValueError,TypeError,KeyError,OSError,Image.DecompressionBombWarning,Image.DecompressionBombError) as exc:
         emit({"error":str(exc)})

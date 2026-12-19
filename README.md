@@ -121,7 +121,22 @@ cardmaster render examples/retail/project.json --out out-retail --preview
 Пять композиций с разной ролью кадра: белая витрина, двухтонная сцена, макро, сплит фактур и паттерн. Смотрите [наблюдения, типографику и правила](STORE_LAYOUTS.md).
 
 ```console
-cardmaster render examples/store/collection.json --out out-store --preview
+cardmaster review examples/store/retail-pack.json
+cardmaster render examples/store/retail-pack.json --out out-store --preview
 ```
 
-![Пять шаблонов Store](brand/store-preview.jpg)
+![Четыре сценария демонстрационной серии Store](brand/store-preview.jpg)
+
+### Система сеток и примеры 0.5
+
+[Смотрите 21 редактируемый пример](examples/design-system/README.md) и [правила Store](STORE_LAYOUTS.md#система-компоновки-05). Используйте варианты товара, галереи, плашки, пиктограммы, текстовые карточки и таблицы на одной сетке.
+
+Read the [mandatory layout contract](LAYOUT_CONTRACT.md) before you change the UI or a template. Store exports check text geometry by default. Add `--strict-layout` when you validate, review, or render a project that uses manual layers or legacy templates.
+
+Use the [color contract](COLOR_CONTRACT.md) for the frontend palette and card exports. Store renders enforce text contrast on the composed backdrop. For other recipes, add `--strict-color` to `render`. The exporter embeds an sRGB ICC profile.
+
+See [the WWDC design map](WWDC_DESIGN_MAP.md) for evidence-first materials, concentric panels, original glyphs, and grouped headings.
+
+### Превью библиотеки Store
+
+[21 шаблон, три листа и отдельные JPG 1200×1600](previews/store/README.md).

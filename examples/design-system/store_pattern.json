@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "style": "studio",
+  "market": "ozon",
+  "category": "audio",
+  "brief": "brief.txt",
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  },
+  "theme": {
+    "paper": "#241D34",
+    "panel": "#241D34",
+    "ink": "#FFFFFF",
+    "muted": "#D6C8EB",
+    "wash": "#C2B6D9",
+    "deep": "#2C2242",
+    "light": "#FFF8FF",
+    "accent": "#744EBD"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Покажите предмет целиком.",
+      "slots": {
+        "headline": {
+          "value": "Наушники Orbit",
+          "evidence": "brief.txt:9"
+        },
+        "product": {
+          "src": "assets/headphones-cutout.png"
+        }
+      }
+    },
+    {
+      "template": "store_pattern",
+      "role": "detail",
+      "reason": "Повторите только увеличенный фрагмент покрытия. Наушники покажите один раз.",
+      "slots": {
+        "headline": {
+          "value": "Ритм перфорации",
+          "evidence": "brief.txt:9"
+        },
+        "kicker": {
+          "value": "АМБУШЮРЫ",
+          "evidence": "brief.txt:9"
+        },
+        "product": {
+          "src": "assets/headphones-cutout.png"
+        },
+        "texture1": {
+          "src": "assets/headphones-cutout.png",
+          "crop": [
+            0.214,
+            0.655,
+            0.057,
+            0.145
+          ]
+        }
+      }
+    }
+  ]
+}

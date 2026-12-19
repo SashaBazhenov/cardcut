@@ -1,0 +1,130 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "Аксессуары",
+  "style": "studio",
+  "brief": "brief.txt",
+  "theme": {
+    "paper": "#F0F5F4",
+    "wash": "#D1E1E0",
+    "panel": "#FFFFFF",
+    "ink": "#132E35",
+    "muted": "#486265",
+    "deep": "#305A61",
+    "light": "#F8FFFF"
+  },
+  "slides": [
+    {
+      "template": "store_showcase",
+      "role": "cover",
+      "reason": "Identify the complete object before this demonstration.",
+      "slots": {
+        "product": {
+          "src": "assets/bottle-olive.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Бутылка LITR",
+          "evidence": "brief.txt:4"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "store_compare",
+      "reason": "Показать, что меняется цвет, а видимые крышка и отделка одинаковы.",
+      "slots": {
+        "headline": {
+          "value": "Цвет и отделка",
+          "evidence": "brief.txt:4"
+        },
+        "kicker": {
+          "value": "СРАВНЕНИЕ LITR",
+          "evidence": "brief.txt:4"
+        },
+        "columns": [
+          {
+            "value": "Олива",
+            "evidence": "brief.txt:4"
+          },
+          {
+            "value": "Лёд",
+            "evidence": "brief.txt:4"
+          },
+          {
+            "value": "Песок",
+            "evidence": "brief.txt:4"
+          }
+        ],
+        "rows": [
+          {
+            "label": {
+              "value": "Цвет корпуса",
+              "evidence": "brief.txt:4"
+            },
+            "values": [
+              {
+                "value": "Оливковый",
+                "evidence": "brief.txt:4"
+              },
+              {
+                "value": "Голубой",
+                "evidence": "brief.txt:4"
+              },
+              {
+                "value": "Песочный",
+                "evidence": "brief.txt:4"
+              }
+            ]
+          },
+          {
+            "label": {
+              "value": "Крышка",
+              "evidence": "brief.txt:4"
+            },
+            "values": [
+              {
+                "value": "Чёрная",
+                "evidence": "brief.txt:4"
+              },
+              {
+                "value": "Чёрная",
+                "evidence": "brief.txt:4"
+              },
+              {
+                "value": "Чёрная",
+                "evidence": "brief.txt:4"
+              }
+            ]
+          },
+          {
+            "label": {
+              "value": "Поверхность",
+              "evidence": "brief.txt:4"
+            },
+            "values": [
+              {
+                "value": "Матовая",
+                "evidence": "brief.txt:4"
+              },
+              {
+                "value": "Матовая",
+                "evidence": "brief.txt:4"
+              },
+              {
+                "value": "Матовая",
+                "evidence": "brief.txt:4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "export": {
+    "width": 1200,
+    "height": 1600,
+    "format": "jpeg",
+    "quality": 94
+  }
+}

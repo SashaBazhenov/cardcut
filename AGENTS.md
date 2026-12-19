@@ -71,3 +71,28 @@ Use complete objects on covers. Use a crop for a detail slide.
 Keep the product and text on separate visual planes.
 Use the same text axis for related content. Keep one headline and one fact.
 Use swatches only for verified product variants. Do not show marketplace UI in the export.
+
+## Store pack direction
+
+- Run `cardmaster art-brief` to choose a recipe by buyer question. Do not fill a quota with repeated product poses.
+- Specify the visual proof and source for every slide. Prepare a new view if the proof is missing. Do not fabricate performance, options, or included items.
+- Use the whole SKU for the cover. Add only short verified claims if the marketplace and brief permit text, and use only an authorized logo.
+- For a lifestyle image, use a separate cleared background and the exact approved product asset where possible. Keep the silhouette separate from the backdrop.
+- Run `cardmaster review`. Check each 240 px preview, the full-size export and marketplace badge areas. Fix copy or composition, not just type size.
+
+## Blocking layout contract
+
+Read LAYOUT_CONTRACT.md before you edit a template or design the seller workspace.
+Keep UI controls and marketplace preview chrome out of exported images.
+Run `cardmaster validate project.json --strict-layout`.
+Run `cardmaster render project.json --out draft --preview --strict-layout`.
+Stop the export when the layout check fails. Fix the referenced layer. Do not disable the check to finish the task.
+Inspect the final 240 px preview. Confirm contrast, the SKU silhouette, the marketplace safe zones, and each claim.
+
+## Blocking color contract
+
+Read COLOR_CONTRACT.md before you edit a palette, assign UI state colors, or export product cards.
+Use semantic UI tokens. Add a label or symbol to each state. Keep product color independent of UI theme.
+Name each swatch and record its source. Preserve the SKU color.
+Run `cardmaster render project.json --out review --preview --strict-layout --strict-color`.
+Stop if the contrast gate fails. Review non-text contrasts and composed photo colors manually.
