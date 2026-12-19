@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "market": "ozon",
+  "category": "drinkware",
+  "brief": "brief.txt",
+  "slides": [
+    {
+      "role": "cover",
+      "template": "cover",
+      "reason": "Покупатель должен сразу увидеть тип товара и объём.",
+      "slots": {
+        "product": {
+          "src": "bottle.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Бутылка для воды",
+          "evidence": "brief.txt:3"
+        },
+        "signal": {
+          "value": "750 мл",
+          "evidence": "brief.txt:4"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "benefit",
+      "reason": "Крупный план показывает тип крышки.",
+      "slots": {
+        "proof": "bottle-cap.png",
+        "headline": {
+          "value": "Винтовая крышка",
+          "evidence": "brief.txt:6"
+        },
+        "caption": {
+          "value": "Крышка входит в комплект",
+          "evidence": "brief.txt:6"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "specs",
+      "reason": "Покупатель сравнивает объём и материал.",
+      "slots": {
+        "product": {
+          "src": "bottle.png",
+          "trim": true
+        },
+        "headline": {
+          "value": "Характеристики",
+          "evidence": "brief.txt:3"
+        },
+        "fact1": {
+          "value": "Объём: 750 мл",
+          "evidence": "brief.txt:4"
+        },
+        "fact2": {
+          "value": "Нержавеющая сталь",
+          "evidence": "brief.txt:5"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "scenario",
+      "reason": "Контекст показывает бутылку на рабочем столе.",
+      "slots": {
+        "context": "bottle-context.jpg",
+        "headline": {
+          "value": "На рабочем столе",
+          "evidence": "brief.txt:7"
+        },
+        "caption": {
+          "value": "Стол и блокнот не входят в комплект",
+          "evidence": "brief.txt:7"
+        }
+      }
+    },
+    {
+      "role": "detail",
+      "template": "kit",
+      "reason": "Показывает отдельно бутылку и крышку.",
+      "slots": {
+        "flatlay": "bottle-kit.png",
+        "headline": {
+          "value": "Что в комплекте",
+          "evidence": "brief.txt:6"
+        },
+        "item1": {
+          "value": "Бутылка · 1 шт.",
+          "evidence": "brief.txt:6"
+        },
+        "item2": {
+          "value": "Винтовая крышка · 1 шт.",
+          "evidence": "brief.txt:6"
+        }
+      }
+    }
+  ]
+}
